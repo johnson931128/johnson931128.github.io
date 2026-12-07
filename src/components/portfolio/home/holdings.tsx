@@ -1,5 +1,6 @@
 import { ArrowUpRight, ChartNoAxesColumnIncreasing } from "lucide-react";
 import { holdingsSnapshot, markets } from "@/data/holdings";
+import { getClosingQuotes } from "@/lib/taiwan-quotes";
 import MarketQuotes from "./market-quotes";
 import styles from "./portfolio.module.css";
 
@@ -11,7 +12,9 @@ function profit(value: number, precision: number) {
   return <span className={value < 0 ? styles.loss : styles.gain}>{value > 0 ? "+" : ""}{amount(value, precision)}</span>;
 }
 
-export default function Holdings() {
+export default async function Holdings() {
+  const taiwan = markets[0].positions.map(({ ticker }) => ticker);
+  const initialQuotes = await getClosingQuotes(taiwan);
   return (
     <section className={styles.holdings} aria-labelledby="holdings-heading">
       <h3 id="holdings-heading"><ChartNoAxesColumnIncreasing aria-hidden />Stock holdings</h3>
@@ -39,7 +42,7 @@ export default function Holdings() {
           </table>
         </div>;
       })}</div>
-      <MarketQuotes taiwan={markets[0].positions.map(({ ticker }) => ticker)} us={markets[1].positions.map(({ ticker }) => ticker)} />
+      <MarketQuotes taiwan={taiwan} initialQuotes={initialQuotes} us={markets[1].positions.map(({ ticker }) => ticker)} />
       <p className={styles.quoteSource}>Taiwan closing prices from <a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html">TWSE <ArrowUpRight size={13} aria-hidden /></a>.</p>
     </section>
   );

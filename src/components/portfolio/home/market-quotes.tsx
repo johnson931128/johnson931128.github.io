@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import type { ClosingQuote } from "@/lib/taiwan-quotes";
 import styles from "./portfolio.module.css";
 
-type Quote = { date: string; price: number };
-
-async function closingQuote(symbol: string, signal: AbortSignal): Promise<Quote> {
+async function closingQuote(symbol: string, signal: AbortSignal): Promise<ClosingQuote> {
   const now = new Date();
   const [year, month] = new Intl.DateTimeFormat("sv-SE", {
     year: "numeric", month: "2-digit", timeZone: "Asia/Taipei",
@@ -35,10 +34,15 @@ async function closingQuote(symbol: string, signal: AbortSignal): Promise<Quote>
   throw new Error("No closing data");
 }
 
-export default function MarketQuotes({ taiwan, us }: { taiwan: string[]; us: string[] }) {
+export default function MarketQuotes({ taiwan, us, initialQuotes }: {
+  taiwan: string[];
+  us: string[];
+  initialQuotes: Record<string, ClosingQuote>;
+}) {
   const [open, setOpen] = useState(false);
   const [refresh, setRefresh] = useState(0);
-  const [quotes, setQuotes] = useState<Record<string, Quote | null>>({});
+  const [quotes, setQuotes] = useState<Record<string, ClosingQuote | null>>(initialQuotes);
+  const [refreshStatus, setRefreshStatus] = useState("");
   const [widgetFailed, setWidgetFailed] = useState(false);
   const widgetRef = useRef<HTMLDivElement>(null);
 
@@ -46,13 +50,22 @@ export default function MarketQuotes({ taiwan, us }: { taiwan: string[]; us: str
     if (!open) return;
     const controller = new AbortController();
     async function update() {
+      setRefreshStatus("Checking for newer closing prices…");
       const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]);
       const next = await Promise.all(taiwan.map(async (symbol) => {
         try { return [symbol, await closingQuote(symbol, signal)] as const; }
         catch { return [symbol, null] as const; }
       }));
       if (!controller.signal.aborted) {
-        setQuotes((current) => ({ ...current, ...Object.fromEntries(next.map(([symbol, quote]) => [symbol, quote ?? current[symbol] ?? null])) }));
+        setQuotes((current) => {
+          const updated = { ...current };
+          for (const [symbol, quote] of next) {
+            if (quote && quote.date >= (current[symbol]?.date ?? "")) updated[symbol] = quote;
+            else if (!current[symbol]) updated[symbol] = null;
+          }
+          return updated;
+        });
+        setRefreshStatus(next.some(([, quote]) => !quote) ? "Some prices could not refresh. Check the listed trading dates." : "Prices checked.");
       }
     }
     void update();
@@ -84,6 +97,7 @@ export default function MarketQuotes({ taiwan, us }: { taiwan: string[]; us: str
           <h4>Taiwan · Latest close</h4>
           <button type="button" className={styles.cardLink} onClick={() => setRefresh((count) => count + 1)}>Refresh prices</button>
         </div>
+        <p role="status" className={styles.quoteStatus}>{refreshStatus}</p>
         <ul className={styles.priceList}>{taiwan.map((symbol) => {
           const quote = quotes[symbol];
           return <li key={symbol}>
