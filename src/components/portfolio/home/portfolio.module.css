@@ -221,3 +221,64 @@ button.cardLink { cursor: pointer; }
   .activity { grid-template-columns: 1fr; }
   .positions { font-size: .75rem; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio {
+    --motion-ui: 180ms cubic-bezier(.2, .65, .3, 1);
+    --motion-disclosure: 260ms cubic-bezier(.2, .65, .3, 1);
+  }
+
+  .portfolio :is(a, summary, button) {
+    transition: background-color var(--motion-ui), color var(--motion-ui), border-color var(--motion-ui), scale var(--motion-ui);
+  }
+  .portfolio :is(.links a, .cv, summary):active { scale: .98; }
+
+  .desktopNav a::after {
+    content: "";
+    position: absolute;
+    inset: auto .75rem 3px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0;
+    scale: .65 1;
+    transition: opacity var(--motion-ui), scale var(--motion-ui);
+  }
+  .desktopNav a[aria-current]::after { opacity: 1; scale: 1; }
+
+  :is(.menu, .subject, .quotes) summary svg:last-child { transition: transform var(--motion-disclosure); }
+  .sectionHeading a svg, .footer a svg, .chapters > a svg { transition: translate var(--motion-ui); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .projectRow {
+      transition: translate var(--motion-disclosure), border-color var(--motion-ui), box-shadow var(--motion-ui);
+    }
+    .projectRow:hover { translate: 0 -3px; }
+    .projectImage { transition: scale var(--motion-disclosure); }
+    .preview:hover .projectImage { scale: 1.025; }
+    .sectionHeading a:hover svg, .chapters > a:hover svg { translate: 2px 0; }
+    .footer a:hover svg { translate: 0 -2px; }
+  }
+
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    :is(.subject, .quotes)::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows var(--motion-disclosure), opacity var(--motion-ui), content-visibility var(--motion-disclosure) allow-discrete;
+    }
+    :is(.subject, .quotes)[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
+    :is(.subject, .quotes):not([open]) .disclosureClip { visibility: hidden; transition: visibility var(--motion-disclosure) allow-discrete; }
+    .disclosureClip { min-block-size: 0; overflow: clip; }
+
+    .menu::details-content { transition: content-visibility var(--motion-ui) allow-discrete; }
+    .menu ul {
+      opacity: 0;
+      translate: 0 -.35rem;
+      pointer-events: none;
+      transition: opacity var(--motion-ui), translate var(--motion-ui);
+    }
+    .menu[open] ul { opacity: 1; translate: 0; pointer-events: auto; }
+  }
+}
+
+.quoteStatus { min-block-size: 1.4em; }

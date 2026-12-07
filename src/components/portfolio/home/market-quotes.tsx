@@ -40,6 +40,7 @@ export default function MarketQuotes({ taiwan, us, initialQuotes }: {
   initialQuotes: Record<string, ClosingQuote>;
 }) {
   const [open, setOpen] = useState(false);
+  const [widgetMounted, setWidgetMounted] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const [quotes, setQuotes] = useState<Record<string, ClosingQuote | null>>(initialQuotes);
   const [refreshStatus, setRefreshStatus] = useState("");
@@ -74,7 +75,7 @@ export default function MarketQuotes({ taiwan, us, initialQuotes }: {
 
   useEffect(() => {
     const container = widgetRef.current;
-    if (!open || !container) return;
+    if (!widgetMounted || !container) return;
     const target = document.createElement("div");
     target.className = "tradingview-widget-container__widget";
     const script = document.createElement("script");
@@ -87,35 +88,41 @@ export default function MarketQuotes({ taiwan, us, initialQuotes }: {
     script.onerror = () => setWidgetFailed(true);
     container.replaceChildren(target, script);
     return () => container.replaceChildren();
-  }, [open, us]);
+  }, [widgetMounted, us]);
 
   return (
-    <details className={styles.quotes} onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <details className={styles.quotes} onToggle={(event) => {
+      const expanded = event.currentTarget.open;
+      setOpen(expanded);
+      if (expanded) setWidgetMounted(true);
+    }}>
       <summary>Market quotes <ChevronDown size={17} aria-hidden /></summary>
-      <div className={styles.quoteBody}>
-        <div className={styles.quoteHeader}>
-          <h4>Taiwan · Latest close</h4>
-          <button type="button" className={styles.cardLink} onClick={() => setRefresh((count) => count + 1)}>Refresh prices</button>
-        </div>
-        <p role="status" className={styles.quoteStatus}>{refreshStatus}</p>
-        <ul className={styles.priceList}>{taiwan.map((symbol) => {
-          const quote = quotes[symbol];
-          return <li key={symbol}>
-            <strong>{symbol}</strong>
-            {quote ? <><span>{quote.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span><time dateTime={quote.date}>{quote.date}</time></> :
-              <span role="status">{quotes[symbol] === null ? "Unavailable" : "Loading…"}</span>}
-          </li>;
-        })}</ul>
-        <a className={styles.cardLink} href="https://mis.twse.com.tw/stock/index.jsp">TWSE live market <ArrowUpRight size={15} aria-hidden /></a>
-        <h4>United States · Delayed prices</h4>
-        {open && <div className={styles.quoteWidget}>
-          <div ref={widgetRef} className="tradingview-widget-container" />
-          {widgetFailed && <p>Embedded quotes unavailable. Open a symbol below.</p>}
-        </div>}
-        <p>U.S. price data by <a className={styles.cardLink} href="https://www.tradingview.com/">TradingView</a>.</p>
-        <noscript><p>JavaScript is required for embedded quotes. Market links are available below.</p></noscript>
-        <div className={styles.quoteLinks}>{us.map((symbol) =>
-          <a key={symbol} className={styles.cardLink} href={`https://www.tradingview.com/symbols/NASDAQ-${symbol}/`}>{symbol} price <ArrowUpRight size={15} aria-hidden /></a>)}
+      <div className={styles.disclosureClip}>
+        <div className={styles.quoteBody}>
+          <div className={styles.quoteHeader}>
+            <h4>Taiwan · Latest close</h4>
+            <button type="button" className={styles.cardLink} onClick={() => setRefresh((count) => count + 1)}>Refresh prices</button>
+          </div>
+          <p role="status" className={styles.quoteStatus}>{refreshStatus}</p>
+          <ul className={styles.priceList}>{taiwan.map((symbol) => {
+            const quote = quotes[symbol];
+            return <li key={symbol}>
+              <strong>{symbol}</strong>
+              {quote ? <><span>{quote.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span><time dateTime={quote.date}>{quote.date}</time></> :
+                <span role="status">{quotes[symbol] === null ? "Unavailable" : "Loading…"}</span>}
+            </li>;
+          })}</ul>
+          <a className={styles.cardLink} href="https://mis.twse.com.tw/stock/index.jsp">TWSE live market <ArrowUpRight size={15} aria-hidden /></a>
+          <h4>United States · Delayed prices</h4>
+          {widgetMounted && <div className={styles.quoteWidget}>
+            <div ref={widgetRef} className="tradingview-widget-container" />
+            {widgetFailed && <p>Embedded quotes unavailable. Open a symbol below.</p>}
+          </div>}
+          <p>U.S. price data by <a className={styles.cardLink} href="https://www.tradingview.com/">TradingView</a>.</p>
+          <noscript><p>JavaScript is required for embedded quotes. Market links are available below.</p></noscript>
+          <div className={styles.quoteLinks}>{us.map((symbol) =>
+            <a key={symbol} className={styles.cardLink} href={`https://www.tradingview.com/symbols/NASDAQ-${symbol}/`}>{symbol} price <ArrowUpRight size={15} aria-hidden /></a>)}
+          </div>
         </div>
       </div>
     </details>
