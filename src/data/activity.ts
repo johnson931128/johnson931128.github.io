@@ -7,10 +7,5 @@ export const commitSnapshots = [
   { repo: "amr_software_ws", sha: "ea5624f887395ad655c28777ed5dda7b044bcd82", date: "2026-08-15T07:02:38Z", title: "Update FSM let AMR be the mission control" },
 ];
 
-type PersonalUpdates = {
-  leetcode?: { profile: string; solved: number; asOf: string };
-  holdings: { ticker: string; shares?: number }[];
-  news: { title: string; href: string; date: string }[];
-};
-
-export const personalUpdates: PersonalUpdates = { holdings: [], news: [] };
+export const leetcodeSnapshot = { easy: 32, medium: 22, hard: 0, asOf: "2026-12-07" };
+export const selectedNews: { title: string; href: string; date: string }[] = [];

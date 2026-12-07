@@ -1,7 +1,8 @@
 import { allPosts } from "content-collections";
 import Link from "next/link";
-import { ArrowRight, BookOpen } from "lucide-react";
-import { LEARNING_NOTE_SUBJECTS } from "@/data/learning-notes";
+import { ArrowRight } from "lucide-react";
+import SubjectDisclosure from "./subject-disclosure";
+import { LEARNING_NOTE_SUBJECTS, sortLearningNotes } from "@/data/learning-notes";
 import styles from "./portfolio.module.css";
 
 export default function EngineeringNotes() {
@@ -10,11 +11,15 @@ export default function EngineeringNotes() {
     <p className={styles.sectionIntro}>Working notes on robotics, computer architecture, operating systems, and distributed systems.</p>
     <div className={styles.noteList}>
       {LEARNING_NOTE_SUBJECTS.map((subject) => (
-        <Link key={subject.slug} href={`/notes/${subject.slug}`} prefetch={false} className={styles.noteRow}>
-          <BookOpen className={styles.noteIcon} size={19} aria-hidden />
-          <div><h3>{subject.title}</h3><p>{subject.description}</p></div>
-          <span>{subject.notes.length} notes <ArrowRight aria-hidden /></span>
-        </Link>
+        <SubjectDisclosure key={subject.slug} title={subject.title}>
+          <p>{subject.description}</p>
+          <ul>{sortLearningNotes(subject.notes).map((note) => (
+            <li key={note.slug}><a href={note.url}>{note.title}</a></li>
+          ))}</ul>
+          <Link href={`/notes/${subject.slug}`} prefetch={false}>
+            Open subject index · {subject.notes.length} notes <ArrowRight size={15} aria-hidden />
+          </Link>
+        </SubjectDisclosure>
       ))}
     </div>
     {posts.length > 0 && <div className={styles.articles}>

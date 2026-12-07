@@ -1,5 +1,7 @@
-import { ChartNoAxesColumnIncreasing, CodeXml, GitCommitHorizontal, Newspaper } from "lucide-react";
-import { commitSnapshots, githubOwner, personalUpdates } from "@/data/activity";
+import { ArrowUpRight, CodeXml, GitCommitHorizontal, Newspaper } from "lucide-react";
+import { commitSnapshots, githubOwner, leetcodeSnapshot, selectedNews } from "@/data/activity";
+import GitHubCalendar from "./github-calendar";
+import Holdings from "./holdings";
 import styles from "./portfolio.module.css";
 
 async function latestCommit(fallback: (typeof commitSnapshots)[number]) {
@@ -22,29 +24,31 @@ async function latestCommit(fallback: (typeof commitSnapshots)[number]) {
 
 export default async function Activity() {
   const commits = (await Promise.all(commitSnapshots.map(latestCommit))).sort((a, b) => b.date.localeCompare(a.date));
-  const { leetcode, holdings, news } = personalUpdates;
+  const { easy, medium, hard, asOf } = leetcodeSnapshot;
   return (
     <div className={styles.activity}>
-      <div className={styles.commitPanel}>
-        <h3><GitCommitHorizontal aria-hidden />GitHub activity</h3>
+      <section className={styles.commitPanel} aria-labelledby="github-activity-heading">
+        <h3 id="github-activity-heading"><GitCommitHorizontal aria-hidden />GitHub activity</h3>
+        <GitHubCalendar />
+        <h4 className={styles.activitySubheading}>Latest commits by project</h4>
         <ul>{commits.map(({ repo, sha, date, title }) => (
           <li key={repo}><a href={`https://github.com/${githubOwner}/${repo}/commit/${sha}`}>
             <span className={styles.commitMeta}><strong>{repo}</strong><time dateTime={date}>{date.slice(0, 10)}</time></span>
             <span>{title}</span>
           </a></li>
         ))}</ul>
-      </div>
-      <div className={styles.personalPanel}>
-        <div><h3><CodeXml aria-hidden />LeetCode</h3>
-          {leetcode ? <p><a href={leetcode.profile}>{leetcode.solved} problems solved</a> · <time>{leetcode.asOf}</time></p> : <p>Solve count not published yet.</p>}
-        </div>
-        <div><h3><ChartNoAxesColumnIncreasing aria-hidden />Stock holdings</h3>
-          {holdings.length ? <ul>{holdings.map(({ ticker, shares }) => <li key={ticker}>{ticker}{shares !== undefined && ` · ${shares} shares`}</li>)}</ul> : <p>No holdings published yet.</p>}
-        </div>
-        <div><h3><Newspaper aria-hidden />Selected news</h3>
-          {news.length ? <ul>{news.map(({ title, href, date }) => <li key={href}><a href={href}>{title}</a> · <time>{date}</time></li>)}</ul> : <p>No stories selected yet.</p>}
-        </div>
-      </div>
+      </section>
+      <section aria-labelledby="leetcode-heading">
+          <h3 id="leetcode-heading"><CodeXml aria-hidden />LeetCode</h3>
+          <p><strong className={styles.solved}>{easy + medium + hard}</strong> problems solved</p>
+          <dl className={styles.difficulty}>{Object.entries({ Easy: easy, Medium: medium, Hard: hard }).map(([label, count]) =>
+            <div key={label}><dt>{label}</dt><dd>{count}</dd></div>)}</dl>
+          <p className={styles.leetcodeFooter}><time dateTime={asOf}>{asOf}</time> <a href="https://leetcode.com/u/fanj631/" className={styles.cardLink}>LeetCode profile <ArrowUpRight size={15} aria-hidden /></a></p>
+      </section>
+      <section aria-labelledby="news-heading"><h3 id="news-heading"><Newspaper aria-hidden />Selected news</h3>
+          {selectedNews.length ? <ul>{selectedNews.map(({ title, href, date }) => <li key={href}><a href={href}>{title}</a> · <time>{date}</time></li>)}</ul> : <p>No stories selected yet.</p>}
+      </section>
+      <Holdings />
     </div>
   );
 }
