@@ -43,8 +43,8 @@
 .sectionHeading > a, .footer a { display: inline-flex; align-items: center; gap: .3rem; min-height: 2.75rem; font-size: .82rem; color: var(--primary); font-weight: 600; }
 .sectionHeading svg { width: .95rem; height: .95rem; flex: none; }
 .projectList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-.projectRow, .noteList, .activity > section { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
-.projectRow { min-width: 0; display: flex; flex-direction: column; box-shadow: var(--shadow-card); transition: border-color var(--motion-fast), box-shadow var(--motion-fast); }
+.projectRow, .experienceRow, .subject, .activity > section { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+.projectRow { min-width: 0; display: flex; flex-direction: column; box-shadow: var(--shadow-card); }
 .projectRow:focus-within { border-color: var(--primary); }
 .preview { display: block; position: relative; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--muted); }
 .preview:focus-within { outline: 3px solid var(--ring); outline-offset: 2px; }
@@ -68,8 +68,8 @@
 .projectCopy .links { margin-top: auto; padding-top: .75rem; border-top: 1px solid var(--border); }
 .experienceList { display: grid; gap: 1.6rem; margin-left: .4rem; padding-left: 1.45rem; border-left: 1px solid var(--border); }
 .experienceItem { position: relative; }
-.experienceItem::before { content: ""; position: absolute; left: -1.75rem; top: .9rem; width: .55rem; height: .55rem; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px var(--background); }
-.experienceRow { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: start; gap: 1rem; }
+.experienceItem::before { content: ""; position: absolute; left: -1.75rem; top: 1.4rem; width: .55rem; height: .55rem; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px var(--background); }
+.experienceRow { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); align-items: start; gap: 1rem; padding: .9rem 1rem; }
 .organizationLogo { display: grid; place-items: center; height: 2.75rem; padding: .3rem; background: white; border: 1px solid var(--border); border-radius: .5rem; }
 .organizationLogo img { width: 100%; height: 100%; object-fit: contain; }
 .experienceCopy { display: flex; flex-direction: column; align-items: flex-start; }
@@ -98,7 +98,6 @@
 @media (hover: hover) {
   .nav a:hover, .menu summary:hover, .links a:hover { background: var(--accent); color: var(--accent-foreground); }
   .links .primary:hover { background: var(--accent-foreground); color: white; }
-  .projectRow:hover { border-color: #aabeb2; box-shadow: 0 4px 14px rgb(24 46 38 / 8%); }
   .sectionHeading a:hover, .articles a:hover, .commitPanel li a:hover strong, .footer a:hover, .email:hover { text-decoration: underline; }
 }
 .portfolio :is(.links a, .cv, .menu summary, .nav li a):active { background: var(--accent); color: var(--accent-foreground); }
@@ -125,7 +124,7 @@
   .tagline { max-width: 28ch; margin: .85rem 0; }
   .links a { min-height: 2.75rem; }
   .sectionHeading > a { font-size: .78rem; }
-  .experienceRow { grid-template-columns: 2.3rem minmax(0,1fr); gap: .65rem; }
+  .experienceRow { grid-template-columns: 2.3rem minmax(0,1fr); gap: .65rem; padding: .75rem; }
   .organizationLogo { height: 2.3rem; }
   .articles li { display: grid; gap: .1rem; padding: .65rem 0; }
   .articles a { padding: 0; }
@@ -134,7 +133,7 @@
   .portfolio *, .portfolio *::before, .portfolio *::after { transition: none; }
 }
 
-.subject + .subject { border-top: 1px solid var(--border); }
+.noteList { display: grid; gap: .6rem; }
 .subject summary, .quotes summary {
   display: flex;
   align-items: center;
@@ -249,10 +248,6 @@ button.cardLink { cursor: pointer; }
   .sectionHeading a svg, .footer a svg, .chapters > a svg { transition: translate var(--motion-ui); }
 
   @media (hover: hover) and (pointer: fine) {
-    .projectRow {
-      transition: translate var(--motion-disclosure), border-color var(--motion-ui), box-shadow var(--motion-ui);
-    }
-    .projectRow:hover { translate: 0 -3px; }
     .projectImage { transition: scale var(--motion-disclosure); }
     .preview:hover .projectImage { scale: 1.025; }
     .sectionHeading a:hover svg, .chapters > a:hover svg { translate: 2px 0; }
@@ -282,3 +277,32 @@ button.cardLink { cursor: pointer; }
 }
 
 .quoteStatus { min-block-size: 1.4em; }
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.projectRow, .experienceRow, .subject, .activity > section, .contact, .market, .quotes, .priceList li, .difficulty > div):hover {
+    border-color: #aabeb2;
+    box-shadow: 0 3px 7px rgb(24 46 38 / 7%), 0 10px 24px rgb(24 46 38 / 9%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.projectRow, .experienceRow, .subject, .activity > section, .contact, .market, .quotes, .priceList li, .difficulty > div) {
+    --hover-lift: 4px;
+    position: relative;
+    transition: translate var(--motion-disclosure), box-shadow var(--motion-disclosure), border-color var(--motion-ui);
+  }
+
+  :is(.market, .quotes, .priceList li, .difficulty > div) { --hover-lift: 2px; }
+
+  :is(.projectRow, .experienceRow, .subject, .activity > section, .contact, .market, .quotes, .priceList li, .difficulty > div):hover {
+    translate: 0 calc(-1 * var(--hover-lift));
+  }
+
+  /* Keep the original bottom edge interactive while the box is raised. */
+  :is(.projectRow, .experienceRow, .subject, .activity > section, .contact, .market, .quotes, .priceList li, .difficulty > div):hover::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--hover-lift);
+  }
+}
