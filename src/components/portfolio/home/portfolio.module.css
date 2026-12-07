@@ -97,6 +97,7 @@
 .footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-block: 1rem; color: var(--muted-foreground); font-size: .85rem; }
 @media (hover: hover) {
   .nav a:hover, .menu summary:hover, .links a:hover { background: var(--accent); color: var(--accent-foreground); }
+  :is(.links a, .cv, .menu summary):hover { box-shadow: 0 2px 5px rgb(24 46 38 / 10%), 0 5px 12px rgb(24 46 38 / 8%); }
   .links .primary:hover { background: var(--accent-foreground); color: white; }
   .sectionHeading a:hover, .articles a:hover, .commitPanel li a:hover strong, .footer a:hover, .email:hover { text-decoration: underline; }
 }
@@ -294,15 +295,27 @@ button.cardLink { cursor: pointer; }
 
   :is(.market, .quotes, .priceList li, .difficulty > div) { --hover-lift: 2px; }
 
+  .portfolio :is(.links a, .cv, .menu summary) {
+    --hover-lift: 3px;
+    position: relative;
+    transition: translate var(--motion-ui), box-shadow var(--motion-ui), background-color var(--motion-ui), color var(--motion-ui), border-color var(--motion-ui), scale var(--motion-ui);
+  }
+
+  .portfolio :is(.links a, .cv, .menu summary):hover { translate: 0 calc(-1 * var(--hover-lift)); }
+  .portfolio :is(.links a, .cv, .menu summary):active { translate: 0 -1px; }
+
   :is(.projectRow, .experienceRow, .subject, .activity > section, .contact, .market, .quotes, .priceList li, .difficulty > div):hover {
     translate: 0 calc(-1 * var(--hover-lift));
   }
 
+  /* The hit area also covers the parent card's lift for nested buttons. */
+  :is(.projectRow, .experienceRow, .contact) .links a { --parent-lift: 4px; }
+
   /* Keep the original bottom edge interactive while the box is raised. */
-  :is(.projectRow, .experienceRow, .subject, .activity > section, .contact, .market, .quotes, .priceList li, .difficulty > div):hover::after {
+  :is(.projectRow, .experienceRow, .subject, .activity > section, .contact, .market, .quotes, .priceList li, .difficulty > div, .links a, .cv, .menu summary):hover::after {
     content: "";
     position: absolute;
     inset: 100% 0 auto;
-    height: var(--hover-lift);
+    height: calc(var(--hover-lift) + var(--parent-lift, 0px));
   }
 }
