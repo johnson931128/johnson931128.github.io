@@ -5,6 +5,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-display: var(--font-clash);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -44,25 +46,36 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.978 0.009 83);
-  --foreground: oklch(0.205 0.012 264);
-  --card: oklch(0.992 0.005 83);
-  --card-foreground: oklch(0.205 0.012 264);
-  --popover: oklch(0.992 0.005 83);
-  --popover-foreground: oklch(0.205 0.012 264);
-  --primary: oklch(0.49 0.245 264);
-  --primary-foreground: oklch(0.985 0.006 83);
-  --secondary: oklch(0.943 0.015 83);
-  --secondary-foreground: oklch(0.26 0.014 264);
-  --muted: oklch(0.943 0.015 83);
-  --muted-foreground: oklch(0.46 0.018 264);
-  --accent: oklch(0.91 0.065 263);
-  --accent-foreground: oklch(0.27 0.16 264);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.82 0.018 83);
-  --input: oklch(0.82 0.018 83);
-  --ring: oklch(0.49 0.245 264);
+  --radius: 0.75rem;
+  --background: #fafbf8;
+  --foreground: #1b2927;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #186453;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2ee;
+  --secondary-foreground: var(--foreground);
+  --muted: #f2f4f0;
+  --muted-foreground: #54635d;
+  --accent: #e5f1ea;
+  --accent-foreground: #104d40;
+  --destructive: #ac3434;
+  --border: #d8dfd9;
+  --input: var(--border);
+  --ring: var(--primary);
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --section-gap: clamp(3rem, 6vw, 5rem);
+  --gutter: clamp(1rem, 3.5vw, 3rem);
+  --content-width: 84rem;
+  --motion-fast: 150ms ease-out;
+  --shadow-card: 0 2px 6px rgb(24 46 38 / 4%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -134,7 +147,7 @@
   }
 
   ::selection {
-    background: oklch(0.49 0.245 264);
+    background: var(--primary);
     color: oklch(0.985 0.006 83);
   }
 
@@ -231,7 +244,7 @@
   }
 
   .prose tr{
-    @apply hover:bg-accent/50! transition-colors! cursor-pointer! h-10!;
+    @apply h-10!;
   }
 
   .prose :where(th):not(:where([class~="not-prose"] *)) {
@@ -269,3 +282,13 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@layer base {
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  a { text-underline-offset: .2em; }
+}
+.site-shell:has(> [data-portfolio]) { max-width: none; padding: 0; }
+.prose table { display: block; overflow-x: auto; }

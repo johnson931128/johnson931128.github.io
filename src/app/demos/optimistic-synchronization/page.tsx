@@ -73,7 +73,7 @@ const implementationRules = [
 
 function CodeListing({ code }: { code: string }) {
   return (
-    <pre className="max-h-[48rem] overflow-auto bg-[#11151a] py-5 text-[0.72rem] leading-6 text-white/78 sm:text-[0.8rem]">
+    <pre className="min-w-0 max-h-[48rem] overflow-auto bg-[#11151a] py-5 text-[0.72rem] leading-6 text-white/78 sm:text-[0.8rem]">
       <code>
         {code.split("\n").map((line, index) => (
           <span key={`${index}-${line}`} className="grid grid-cols-[3.5rem_minmax(max-content,1fr)] px-4 sm:px-6">
@@ -90,10 +90,10 @@ function CodeListing({ code }: { code: string }) {
 
 export default function OptimisticSynchronizationDemoPage() {
   return (
-    <main className="full-bleed min-h-svh bg-[#eee9dd] text-foreground">
+    <main className="full-bleed min-h-svh bg-background text-foreground">
       <div className="mx-auto w-full max-w-7xl px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
         <header className="grid gap-8 border-b border-foreground/20 pb-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-          <div className="flex items-start gap-5 sm:gap-7">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-7">
             <Image
               src="/brands/optimistic-synchronization.png"
               alt="Optimistic Synchronization linked-list logo"
@@ -112,10 +112,10 @@ export default function OptimisticSynchronizationDemoPage() {
             </div>
           </div>
           <Link
-            href="/#experience"
+            href="/#work"
             className="w-fit border-b border-foreground/30 pb-1 text-sm text-foreground/65 transition-colors hover:border-primary hover:text-foreground focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
-            Back to experience
+            Back to selected work
           </Link>
         </header>
 

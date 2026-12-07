@@ -1,86 +1,35 @@
-import BlurFade from "@/components/magicui/blur-fade";
 import { allPosts } from "content-collections";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import BackLink from "@/components/ui/back-link";
 
 export const metadata: Metadata = {
   title: "Blog",
   description: "Thoughts on software development, life, and more.",
-  openGraph: {
-    title: "Blog",
-    description: "Thoughts on software development, life, and more.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Blog",
-    description: "Thoughts on software development, life, and more.",
-  },
 };
 
-const BLUR_FADE_DELAY = 0.04;
-
 export default function BlogPage() {
-  const sortedPosts = [...allPosts].sort((a, b) => {
-    if (new Date(a.publishedAt) > new Date(b.publishedAt)) {
-      return -1;
-    }
-    return 1;
-  });
-
+  const posts = [...allPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return (
-    <section id="blog">
-      <BlurFade delay={BLUR_FADE_DELAY}>
-        <h1 className="text-2xl font-semibold tracking-tight mb-2">Blog <span className="ml-1 bg-card border border-border rounded-md px-2 py-1 text-muted-foreground text-sm">{sortedPosts.length} posts</span></h1>
-        <p className="text-sm text-muted-foreground mb-8">
-          My thoughts on software development, life, and more.
-        </p>
-      </BlurFade>
-
-      {sortedPosts.length > 0 ? (
-        <BlurFade delay={BLUR_FADE_DELAY * 2}>
-          <div className="flex flex-col gap-5">
-            {sortedPosts.map((post, id) => {
-              const slug = post._meta.path.replace(/\.mdx$/, "");
-              const indexNumber = id + 1;
-              return (
-                <BlurFade delay={BLUR_FADE_DELAY * 3 + id * 0.05} key={slug}>
-                  <Link
-                    className="flex items-start gap-x-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                    href={`/blog/${slug}`}
-                  >
-                    <span className="text-xs font-mono tabular-nums font-medium mt-[5px]">
-                      {String(indexNumber).padStart(2, "0")}.
-                    </span>
-                    <div className="flex flex-col gap-y-2 flex-1">
-                      <p className="tracking-tight text-lg font-medium">
-                        <span className="group-hover:text-foreground transition-colors">
-                          {post.title}
-                          <ChevronRight
-                            className="ml-1 inline-block size-4 stroke-3 text-muted-foreground opacity-0 -translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
-                            aria-hidden
-                          />
-                        </span>
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {post.publishedAt}
-                      </p>
-                    </div>
-                  </Link>
-                </BlurFade>
-              );
-            })}
-          </div>
-        </BlurFade>
-      ) : (
-        <BlurFade delay={BLUR_FADE_DELAY * 2}>
-          <div className="flex flex-col items-center justify-center py-12 px-4 border border-border rounded-xl">
-            <p className="text-muted-foreground text-center">
-              No blog posts yet. Check back soon!
-            </p>
-          </div>
-        </BlurFade>
-      )}
-    </section>
+    <main id="blog" className="mx-auto max-w-3xl">
+      <BackLink href="/#learning-notes">Engineering Notes</BackLink>
+      <header className="my-8">
+        <div className="flex items-baseline gap-4">
+          <h1 className="text-4xl font-semibold tracking-tight">Blog</h1>
+          <span className="text-sm text-muted-foreground">{posts.length} posts</span>
+        </div>
+        <p className="mt-3 text-muted-foreground">Thoughts on software development, life, and more.</p>
+      </header>
+      {posts.length ? <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+        {posts.map((post) => <li key={post._meta.path}>
+          <Link className="flex items-center justify-between gap-4 rounded-lg p-4 transition-colors hover:bg-accent active:bg-secondary sm:p-5" href={`/blog/${post._meta.path.replace(/\.mdx$/, "")}`}>
+            <div><time className="font-mono text-xs text-muted-foreground" dateTime={post.publishedAt}>{post.publishedAt}</time>
+              <h2 className="mt-1 font-semibold tracking-tight">{post.title}</h2></div>
+            <ArrowRight aria-hidden className="size-4 shrink-0 text-primary" />
+          </Link>
+        </li>)}
+      </ul> : <p>No blog posts yet. Check back soon!</p>}
+    </main>
   );
 }

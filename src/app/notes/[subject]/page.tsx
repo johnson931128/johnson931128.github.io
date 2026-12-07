@@ -3,9 +3,9 @@ import {
   LEARNING_NOTE_SUBJECTS,
   sortLearningNotes,
 } from "@/data/learning-notes";
-import { ArrowUpRight, ChevronLeft } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import BackLink from "@/components/ui/back-link";
 import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
@@ -58,7 +58,7 @@ export default async function LearningNoteSubjectPage({
     : [{ group: null, notes }];
 
   const renderNotes = (groupedNotes: typeof notes) => (
-    <div className="divide-y divide-border border-y border-border">
+    <div className="divide-y divide-border rounded-xl border border-border bg-card">
       {groupedNotes.map((note, index) => (
         <a
           key={note.slug}
@@ -66,7 +66,7 @@ export default async function LearningNoteSubjectPage({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Open ${note.title} on ${source} (opens in a new tab)`}
-          className="group flex items-start gap-4 py-5 transition-colors hover:bg-card/45 focus-visible:relative focus-visible:z-10 focus-visible:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:items-center sm:gap-6"
+          className="group flex items-start gap-3 rounded-lg px-3 py-4 transition-colors hover:bg-accent sm:px-5 focus-visible:relative focus-visible:z-10 focus-visible:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:items-center sm:gap-6"
         >
           <span className="mt-0.5 w-8 shrink-0 font-mono text-sm font-medium tabular-nums text-muted-foreground sm:mt-0">
             {String(index + 1).padStart(2, "0")}
@@ -92,14 +92,8 @@ export default async function LearningNoteSubjectPage({
 
   return (
     <main className="mx-auto max-w-3xl">
-      <nav aria-label="Breadcrumb" className="mb-12">
-        <Link
-          href="/#learning-notes"
-          className="group inline-flex items-center gap-1 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-        >
-          <ChevronLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden />
-          Learning Notes
-        </Link>
+      <nav aria-label="Breadcrumb" className="mb-8">
+        <BackLink href="/#learning-notes">Learning Notes</BackLink>
       </nav>
 
       <header>

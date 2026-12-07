@@ -1,7 +1,7 @@
 import { DATA } from "@/data/resume";
 
 export type PortfolioLink = { label: string; href: string };
-export type PortfolioSectionId = "about" | "work" | "experience" | "learning-notes" | "contact";
+export type PortfolioSectionId = "about" | "work" | "experience" | "learning-notes" | "activity" | "contact";
 export type PortfolioSection = { id: PortfolioSectionId; label: string };
 
 export type Project = {
@@ -38,6 +38,7 @@ export const portfolioSections: readonly PortfolioSection[] = [
   { id: "work", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "learning-notes", label: "Notes" },
+  { id: "activity", label: "Activity" },
   { id: "contact", label: "Contact" },
 ];
 

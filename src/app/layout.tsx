@@ -1,20 +1,21 @@
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+const geist = localFont({
+  src: "../../public/fonts/Geist.woff2",
+  weight: "100 900",
+  variable: "--font-geist-sans",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-mono",
+const geistMono = localFont({
+  src: "../../public/fonts/GeistMono.woff2",
+  weight: "100 900",
+  variable: "--font-geist-mono",
+  display: "swap",
 });
 
 const clashDisplay = localFont({

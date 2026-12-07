@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const MIN_SCALE = 0.6;
@@ -143,13 +145,17 @@ export default function ArchitectureCanvas() {
         />
       </div>
 
+      <Link href="/#experience" onPointerDown={(event) => event.stopPropagation()}
+        className="absolute top-4 left-4 z-10 inline-flex min-h-11 items-center gap-2 rounded-md bg-[#18231e] px-3 text-sm text-white focus-visible:outline-white sm:top-6 sm:left-6">
+        <ArrowLeft size={16} aria-hidden />Experience
+      </Link>
       <div className="absolute top-4 right-4 z-10 flex items-center gap-px overflow-hidden rounded-sm border border-white/20 bg-[#111821]/92 text-white shadow-lg sm:top-6 sm:right-6">
         <button
           type="button"
           onPointerDown={(event) => event.stopPropagation()}
           onClick={() => zoomAtCenter(1 / 1.2)}
           aria-label="Zoom out"
-          className="grid size-10 place-items-center text-xl text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
+          className="grid size-11 place-items-center text-xl text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
         >
           −
         </button>
@@ -158,7 +164,7 @@ export default function ArchitectureCanvas() {
           onPointerDown={(event) => event.stopPropagation()}
           onClick={resetView}
           aria-label="Reset view"
-          className="h-10 min-w-16 border-x border-white/15 px-3 font-mono text-xs tabular-nums text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
+          className="h-11 min-w-16 border-x border-white/15 px-3 font-mono text-xs tabular-nums text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
         >
           {Math.round(view.scale * 100)}%
         </button>
@@ -167,7 +173,7 @@ export default function ArchitectureCanvas() {
           onPointerDown={(event) => event.stopPropagation()}
           onClick={() => zoomAtCenter(1.2)}
           aria-label="Zoom in"
-          className="grid size-10 place-items-center text-xl text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
+          className="grid size-11 place-items-center text-xl text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
         >
           +
         </button>

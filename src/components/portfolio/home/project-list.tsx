@@ -24,7 +24,7 @@ export default function ProjectList({ projects }: { projects: readonly Project[]
         <h3>{project.title}</h3>
         <p className={styles.projectSubtitle}>{project.subtitle}</p>
         <p>{project.description}</p>
-        <p className={styles.technologies}>{project.technologies.join(" · ")}</p>
+        <ul className={styles.technologies} aria-label="Technologies">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul>
         <ResourceLinks links={links} label={`${project.title} resources`} />
       </div>
     </article>;

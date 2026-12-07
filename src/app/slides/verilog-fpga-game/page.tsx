@@ -16,24 +16,24 @@ export const metadata: Metadata = {
 
 export default function VerilogFpgaGameSlidesPage() {
   return (
-    <main className="min-h-screen bg-[#0c0d12] px-5 py-10 text-white sm:px-8 sm:py-14 lg:px-12 lg:py-16">
-      <header className="mx-auto max-w-5xl border-b border-white/15 pb-8 sm:pb-10">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#35d3dd]">
+    <main className="mx-auto min-h-screen max-w-5xl">
+      <header className="mx-auto max-w-5xl border-b border-border pb-8 sm:pb-10">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
           Verilog / Basys 3 / Presentation
         </p>
         <div className="mt-5 grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
-            <h1 className="font-display text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+            <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
               Ping-Pong Game
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-white/58">
+            <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
               Group 7 final project presentation for the Basys 3 VGA game system.
             </p>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-4 font-mono text-xs uppercase tracking-[0.12em]">
             <Link
               href="/#work"
-              className="inline-flex items-center gap-2 border-b border-white/25 pb-2 text-white/65 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35d3dd]"
+              className="inline-flex items-center gap-2 min-h-11 rounded-md border border-border px-3 text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ArrowLeft className="size-3.5" aria-hidden />
               Back to work
@@ -41,7 +41,7 @@ export default function VerilogFpgaGameSlidesPage() {
             <a
               href="/slides/verilog-fpga-game.pptx"
               download
-              className="inline-flex items-center gap-2 border-b border-white/25 pb-2 text-white/65 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35d3dd]"
+              className="inline-flex items-center gap-2 min-h-11 rounded-md border border-border px-3 text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Download className="size-3.5" aria-hidden />
               Download PPTX
@@ -54,7 +54,7 @@ export default function VerilogFpgaGameSlidesPage() {
         {slides.map((slide, index) => (
           <li key={slide.number} id={`slide-${slide.number}`} className="scroll-mt-6">
             <figure>
-              <figcaption className="mb-3 flex items-center justify-between font-mono text-xs uppercase tracking-[0.14em] text-white/45">
+              <figcaption className="mb-3 flex items-center justify-between font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
                 <span>Slide {String(slide.number).padStart(2, "0")}</span>
                 <span>{String(slide.number).padStart(2, "0")} / {slideCount}</span>
               </figcaption>
@@ -63,7 +63,7 @@ export default function VerilogFpgaGameSlidesPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Open slide ${slide.number} at full size`}
-                className="group relative block overflow-hidden border border-white/20 bg-[#12131b] shadow-[0_24px_80px_rgba(0,0,0,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35d3dd] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0c0d12]"
+                className="group relative block overflow-hidden rounded-xl border border-border bg-card shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
               >
                 <Image
                   src={slide.src}
@@ -83,10 +83,10 @@ export default function VerilogFpgaGameSlidesPage() {
         ))}
       </ol>
 
-      <footer className="mx-auto mt-14 flex max-w-5xl justify-end border-t border-white/15 pt-8">
+      <footer className="mx-auto mt-14 flex max-w-5xl justify-end border-t border-border pt-8">
         <Link
           href="/#work"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35d3dd]"
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-primary transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ArrowLeft className="size-3.5" aria-hidden />
           Back to selected work
