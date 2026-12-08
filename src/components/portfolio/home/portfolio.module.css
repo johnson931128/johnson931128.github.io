@@ -412,102 +412,61 @@ button.cardLink { cursor: pointer; }
 }
 @media (max-width: 1250px) { .desktopNav { display: none; } .menu { display: block; } }
 
-/* A single family of editorial tints. Color follows subject matter, not card order. */
-.portfolio, .paperCard {
-  --section-tint: var(--tone-blue-surface);
-  --section-ink: var(--tone-blue-ink);
-  --card-tint: var(--tone-blue-soft);
-  --card-strong: var(--tone-blue-surface);
-  --card-ink: var(--tone-blue-ink);
-  --card-edge: var(--tone-blue-border);
-}
-.portfolio :global(#experience),
-.portfolio :global(#learning-notes) {
-  --section-tint: var(--tone-gold-surface);
-  --section-ink: var(--tone-gold-ink);
-}
-.portfolio :global(#lab) {
-  --section-tint: var(--tone-orange-surface);
-  --section-ink: var(--tone-orange-ink);
-}
-.portfolio :global(#paper-reading) {
-  --section-tint: var(--tone-red-surface);
-  --section-ink: var(--tone-red-ink);
-}
-.sectionHeading {
-  padding: .55rem .9rem;
-  border-radius: .55rem;
-  background: var(--section-tint);
-}
-.sectionHeading h2, .sectionHeading > a { color: var(--section-ink); }
-.sectionHeading > a { flex-shrink: 0; }
+/* Editorial palette: neutral surfaces first, blue for structure, warm hues as accents. */
+.portfolio .sectionHeading h2 { color: var(--foreground); }
+.portfolio .sectionHeading > a { flex-shrink: 0; }
 
-.portfolio :is([data-tone="blue"], .projectRow:global(#project-wuwaos), .projectRow:global(#project-wuwacp), .commitPanel) {
-  --card-tint: var(--tone-blue-soft);
-  --card-strong: var(--tone-blue-surface);
-  --card-ink: var(--tone-blue-ink);
-  --card-edge: var(--tone-blue-border);
+/* One continuous tinted region, instead of six differently colored tiles. */
+.portfolio :global(#expertise) .expertise {
+  gap: .5rem 1.5rem;
+  padding: .65rem 1.15rem;
+  border-radius: var(--radius);
+  background: var(--tone-blue-soft);
 }
-.portfolio :is([data-tone="gold"], :global(#projects-coursework) .projectRow, .educationExperience, .activity > section[aria-labelledby="leetcode-heading"]) {
-  --card-tint: var(--tone-gold-soft);
-  --card-strong: var(--tone-gold-surface);
-  --card-ink: var(--tone-gold-ink);
-  --card-edge: var(--tone-gold-border);
+.portfolio :global(#expertise) .expertise article { border-top-color: var(--tone-blue-border); }
+.portfolio :global(#expertise) .expertise article:nth-child(-n+2) { border-top: 0; }
+.portfolio .expertise h3 { color: var(--foreground); }
+.portfolio .expertise h3 a { font-size: inherit; margin: 0; }
+
+/* All highlighted projects share one background. The screenshots remain the focus. */
+.portfolio .featuredProjects .projectRow {
+  background: var(--tone-blue-soft);
+  border-color: var(--tone-blue-border);
 }
-.portfolio :is([data-tone="red"], .projectRow:global(#project-mdsbu-project), .industryExperience, .activity > section[aria-labelledby="news-heading"]), .paperCard {
-  --card-tint: var(--tone-red-soft);
-  --card-strong: var(--tone-red-surface);
-  --card-ink: var(--tone-red-ink);
-  --card-edge: var(--tone-red-border);
+.portfolio .featuredProjects .preview,
+.portfolio .projectRow .projectCover { background: var(--tone-blue-surface); }
+.portfolio .projectRow:global(#project-mdsbu-project) .projectCategory { color: var(--tone-red-ink); }
+.portfolio .projectRow:global(#project-amr-software-stack) .projectCategory { color: var(--tone-orange-ink); }
+.portfolio .projectRow .technologies li { background: var(--muted); color: var(--muted-foreground); }
+
+/* Keep the timeline and notes neutral; highlight only an active interaction. */
+.portfolio .industryExperience .experienceRow { background: var(--tone-blue-soft); border-color: var(--tone-blue-border); }
+.portfolio .subject { background: var(--card); }
+.portfolio .subject[open] summary { background: var(--tone-blue-soft); }
+.portfolio .subject summary svg { color: var(--primary); }
+.portfolio .contact { background: var(--tone-blue-soft); }
+
+/* Gold is reserved for a small research metadata accent. */
+.paperCard { background: var(--card); border: 1px solid var(--border); border-radius: .65rem; padding: 1.15rem; }
+.paperCard > div:first-child > span:first-child {
+  padding: .15rem .45rem;
+  border-radius: .3rem;
+  background: var(--tone-gold-surface);
+  color: var(--tone-gold-ink);
 }
-.portfolio :is([data-tone="orange"], .projectRow:global(#project-amr-software-stack), .projectRow:global(#project-ctrlkine-amr)) {
-  --card-tint: var(--tone-orange-soft);
-  --card-strong: var(--tone-orange-surface);
-  --card-ink: var(--tone-orange-ink);
-  --card-edge: var(--tone-orange-border);
-}
-.portfolio :is(.projectRow, .experienceRow, .subject, .activity > section, .contact) {
-  background-color: var(--card-tint);
-  border-color: var(--card-edge);
-}
-.portfolio .projectRow .preview { background-color: var(--card-strong); }
-.portfolio :is(.projectCategory, .projectSubtitle, .projectCover, .projectDetails summary) { color: var(--card-ink); }
-.portfolio :is(.technologies li, .projectDetails summary:hover, .projectDetails[open] summary) { background-color: var(--card-strong); }
-.portfolio .technologies li { color: var(--card-ink); }
-.portfolio .industryExperience .experienceItem::before,
-.portfolio .educationExperience .experienceItem::before { background-color: var(--card-ink); }
-.portfolio :is(.industryExperience, .educationExperience) .projectGroupHeading {
-  border-color: var(--card-ink);
-  color: var(--card-ink);
-}
-.portfolio .expertise { gap: .65rem; }
-.portfolio .expertise article {
-  padding: .95rem 1rem;
-  border: 0;
-  border-radius: .55rem;
-  background: var(--card-tint);
-}
-.portfolio .expertise article :is(h3, a) { color: var(--card-ink); }
-.portfolio .expertise article .expertiseTools { color: var(--foreground); }
-.portfolio .expertise article h3 a { font-size: inherit; margin: 0; }
-.portfolio .subject summary { color: var(--card-ink); }
-.portfolio .subject summary svg { color: var(--card-ink); }
-.portfolio .subject[open] summary { background: var(--card-strong); }
-.portfolio .subject .chapters > a { color: var(--card-ink); }
-.portfolio .articles { padding: 1rem; border-radius: .55rem; background: var(--tone-gold-soft); }
-.portfolio .articles li { border-color: var(--tone-gold-border); }
-.portfolio .activity h3 svg { color: var(--card-ink); }
-.paperCard { background: var(--card-tint); border: 1px solid var(--card-edge); border-radius: .65rem; padding: 1.15rem; }
-.paperCard h4 { color: var(--card-ink); }
-.paperCard li { background: var(--card-strong); color: var(--card-ink); }
+.paperCard li { background: var(--muted); color: var(--muted-foreground); }
 .paperCard a { background: var(--card); }
-.paperCard a:hover { background: var(--card-strong); }
+.paperCard a:hover { background: var(--tone-blue-soft); }
+
 @media (max-width: 649px) {
-  .sectionHeading { padding: .45rem .7rem; gap: .4rem; flex-wrap: wrap; }
-  .sectionHeading > a { min-height: 2.25rem; }
+  .portfolio :global(#expertise) .expertise { padding: .4rem .85rem; }
+  .portfolio :global(#expertise) .expertise article:nth-child(2) { border-top: 1px solid var(--tone-blue-border); }
+  .sectionHeading { gap: .4rem; flex-wrap: wrap; }
   .paperCard { padding: .9rem; }
 }
 @media (hover: hover) and (pointer: fine) {
-  .portfolio :is(.projectRow, .experienceRow, .subject, .activity > section, .contact):hover { border-color: var(--card-ink); }
+  .portfolio :is(.projectRow, .experienceRow, .subject, .activity > section, .contact):hover {
+    border-color: var(--hover-border);
+  }
 }
-.portfolio .projectRow:focus-within { border-color: var(--card-ink); }
+.portfolio .projectRow:focus-within { border-color: var(--primary); }
