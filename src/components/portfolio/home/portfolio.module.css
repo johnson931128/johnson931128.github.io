@@ -44,11 +44,25 @@
 .sectionHeading svg { width: .95rem; height: .95rem; flex: none; }
 .projectGroups { display: grid; gap: var(--space-8); }
 .projectGroupHeading { margin-bottom: var(--space-3); padding-inline-start: .65rem; border-inline-start: 2px solid var(--ring); color: var(--primary); font-size: 1rem; font-weight: 650; }
-.projectList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.projectList { display: grid; gap: var(--space-4); }
 .projectRow, .experienceRow, .subject, .activity > section { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
-.projectRow { min-width: 0; display: flex; flex-direction: column; box-shadow: var(--shadow-card); }
+.projectRow {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, min(39%, 19rem)) minmax(0, 1fr);
+  box-shadow: var(--shadow-card);
+}
 .projectRow:focus-within { border-color: var(--primary); }
-.preview { display: block; position: relative; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--muted); }
+.preview {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+  border-radius: var(--radius) 0 0 var(--radius);
+  border-inline-end: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--muted);
+}
 .preview:focus-within { outline: 3px solid var(--ring); outline-offset: 2px; }
 .projectImage, .projectVideo, .projectCover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
 .projectVideo { background: #101b2e; }
@@ -57,7 +71,7 @@
 .projectCover { display: grid; align-content: center; gap: .4rem; padding: var(--space-6); color: var(--primary); }
 .projectCover strong { font-size: 1.5rem; }
 .projectCover span { font-size: .8rem; }
-.projectCopy { flex: 1; display: flex; flex-direction: column; padding: clamp(1rem, 1.6vw, 1.4rem); }
+.projectCopy { min-width: 0; display: flex; flex-direction: column; padding: clamp(1rem, 1.6vw, 1.4rem); }
 .projectCopy h4, .experienceCopy h3 { font-size: 1.22rem; font-weight: 650; letter-spacing: -.035em; line-height: 1.35; }
 .projectSubtitle { margin: .25rem 0 .8rem; color: var(--primary); font-size: .83rem; font-weight: 580; }
 .projectCopy > p:not(.projectSubtitle), .experienceCopy > p { color: var(--muted-foreground); font-size: .92rem; line-height: 1.65; }
@@ -122,7 +136,13 @@
 }
 @media (max-width: 649px) {
   .main { padding-top: 2rem; }
-  .projectList, .activity { grid-template-columns: 1fr; }
+  .projectRow { grid-template-columns: minmax(0, 1fr); }
+  .preview {
+    border-radius: var(--radius) var(--radius) 0 0;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .activity { grid-template-columns: 1fr; }
   .identity h1 span { display: inline-block; margin-left: .25rem; font-size: 1rem; letter-spacing: .03em; }
   .tagline { max-width: 28ch; margin: .85rem 0; }
   .links a { min-height: 2.75rem; }
