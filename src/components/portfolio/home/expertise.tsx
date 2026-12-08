@@ -2,11 +2,11 @@ import Link from "next/link";
 import styles from "./portfolio.module.css";
 
 const areas = [
-  { title: "Systems software", tools: "C · RISC-V assembly · QEMU · POSIX threads", evidence: "Kernel scheduling, virtual memory, file systems, and synchronization.", href: "#project-wuwaos", link: "WUWAOS" },
-  { title: "Embedded systems & robotics", tools: "ROS 2 · ESP32 · Raspberry Pi · Python", evidence: "Hardware interfaces, sensor data flows, navigation and robot deployment.", href: "#project-amr-software-stack", link: "AMR Software Stack" },
+  { title: "Systems software", tools: "C · RISC-V assembly · QEMU · POSIX threads", evidence: "Kernel scheduling, virtual memory, file systems, and an RV64 CPU interpreter.", href: "/projects/wuwaos", link: "WUWAOS" },
+  { title: "Embedded systems & robotics", tools: "ROS 2 · ESP32 · Raspberry Pi · Python", evidence: "Hardware interfaces, sensor data flows, navigation and robot deployment.", href: "/projects/amr-software-stack", link: "AMR Software Stack" },
   { title: "Industrial software", tools: "C# · .NET · EtherCAT · TShark", evidence: "Packet normalization, device state reconstruction and diagnostic tooling.", href: "#experience", link: "Delta Electronics" },
-  { title: "C++ application development", tools: "C++ · SFML · CMake · Git", evidence: "Modular simulation, motion models, configuration and testable interfaces.", href: "#project-ctrlkine-amr", link: "CtrlKine-AMR" },
-  { title: "Digital design", tools: "Verilog · FPGA · VGA · VLSI coursework", evidence: "Timing control, peripheral integration and hardware debugging.", href: "#project-verilog-fpga-game", link: "FPGA game" },
+  { title: "C++ application development", tools: "C++ · SFML · CMake · Git", evidence: "Modular simulation, motion models, configuration and testable interfaces.", href: "/projects/ctrlkine-amr", link: "CtrlKine-AMR" },
+  { title: "Digital design", tools: "Verilog · FPGA · VGA · VLSI coursework", evidence: "Timing control, peripheral integration and hardware debugging.", href: "/projects/verilog-fpga-game", link: "FPGA game" },
   { title: "Distributed systems & networking", tools: "TCP sockets · concurrency · distributed systems coursework", evidence: "Course projects and ongoing study of coordination and consistency.", href: "/notes/distributed-systems", link: "Study notes" },
 ] as const;
 

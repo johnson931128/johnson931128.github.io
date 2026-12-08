@@ -1,4 +1,5 @@
 import { DATA } from "@/data/resume";
+import { getCaseStudy } from "@/data/case-studies";
 
 export type PortfolioLink = { label: string; href: string };
 export type PortfolioSectionId = "about" | "expertise" | "work" | "experience" | "learning-notes" | "activity" | "contact";
@@ -50,6 +51,7 @@ export const portfolioSections: readonly PortfolioSection[] = [
 const projectGroups = [
   { id: "capstone", label: "Capstone Projects", titles: ["AMR Software Stack", "CtrlKine-AMR"] },
   { id: "open-source", label: "Open-Source Projects", titles: ["WUWAOS"] },
+  { id: "independent", label: "Independent Projects", titles: ["WUWACP"] },
   { id: "coursework", label: "Course Projects", titles: ["作業系統樂觀同步機制", "Verilog FPGA Game", "Java Maze Game"] },
 ] as const;
 
@@ -67,8 +69,9 @@ const projectHighlights: Partial<Record<string, NonNullable<Project["highlight"]
 function getProject(title: string): Project {
   const source = DATA.projects.find((project) => project.title === title && !project.private);
   if (!source) throw new Error(`Missing public portfolio project: ${title}`);
+  const id = title === "作業系統樂觀同步機制" ? "optimistic-synchronization" : title.toLowerCase().replaceAll(" ", "-");
   return {
-    id: title === "作業系統樂觀同步機制" ? "optimistic-synchronization" : title.toLowerCase().replaceAll(" ", "-"),
+    id,
     title: source.title,
     subtitle: source.subtitle,
     description: source.description,
@@ -77,6 +80,7 @@ function getProject(title: string): Project {
     image: source.image ? { src: source.image, alt: `${source.title} project overview` } : undefined,
     video: source.video || undefined,
     highlight: projectHighlights[title],
+    caseStudyHref: getCaseStudy(id) ? `/projects/${id}` : undefined,
   };
 }
 
