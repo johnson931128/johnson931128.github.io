@@ -146,7 +146,7 @@ export default function ArchitectureCanvas() {
       </div>
 
       <Link href="/#experience" onPointerDown={(event) => event.stopPropagation()}
-        className="absolute top-4 left-4 z-10 inline-flex min-h-11 items-center gap-2 rounded-md bg-[#18231e] px-3 text-sm text-white focus-visible:outline-white sm:top-6 sm:left-6">
+        className="absolute top-4 left-4 z-10 inline-flex min-h-11 items-center gap-2 rounded-md bg-[#142642] px-3 text-sm text-white focus-visible:outline-white sm:top-6 sm:left-6">
         <ArrowLeft size={16} aria-hidden />Experience
       </Link>
       <div className="absolute top-4 right-4 z-10 flex items-center gap-px overflow-hidden rounded-sm border border-white/20 bg-[#111821]/92 text-white shadow-lg sm:top-6 sm:right-6">

@@ -287,7 +287,7 @@ export default function OptimisticSynchronizationDemoPage() {
             <div className="flex items-center gap-2 border-b border-white/12 px-5 py-3" aria-hidden>
               <span className="size-2.5 rounded-full bg-[#ff7548]" />
               <span className="size-2.5 rounded-full bg-[#e2b93b]" />
-              <span className="size-2.5 rounded-full bg-[#48b982]" />
+              <span className="size-2.5 rounded-full bg-[#7e9aff]" />
               <span className="ml-3 font-mono text-[0.67rem] uppercase tracking-[0.12em] text-white/38">verified run / WSL / GCC</span>
             </div>
             <pre className="overflow-x-auto p-5 font-mono text-sm leading-7 text-white/78 sm:p-7"><code><span className="text-[#7e9aff]">$</span>{` gcc main.c -o main -pthread
