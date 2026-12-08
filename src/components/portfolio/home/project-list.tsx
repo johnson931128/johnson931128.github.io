@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Project } from "@/data/portfolio";
+import type { Project, ProjectGroup } from "@/data/portfolio";
 import ResourceLinks from "./resource-links";
 import ProjectVideo from "./project-video";
 import styles from "./portfolio.module.css";
@@ -10,23 +10,36 @@ function ProjectPreview({ project }: { project: Project }) {
   return <div className={styles.projectCover} aria-hidden="true"><span>{project.technologies.slice(0, 2).join(" / ")}</span><strong>{project.title}</strong><span>{project.subtitle}</span></div>;
 }
 
-export default function ProjectList({ projects }: { projects: readonly Project[] }) {
-  return <div className={styles.projectList}>{projects.map((project) => {
-    const primaryLink = project.caseStudyHref ?? project.links[0]?.href;
-    const links = [...(project.caseStudyHref ? [{ label: "Case study", href: project.caseStudyHref }] : []), ...project.links, ...(project.video ? [{ label: "Video", href: project.video }] : [])];
-    return <article key={project.id} id={`project-${project.id}`} className={styles.projectRow}>
-      {project.video && project.image ? (
-        <div className={styles.preview}><ProjectVideo title={project.title} src={project.video} poster={project.image} /></div>
-      ) : primaryLink ? (
-        <a className={styles.preview} href={primaryLink} aria-label={`Explore ${project.title}`}><ProjectPreview project={project} /></a>
-      ) : <div className={styles.preview}><ProjectPreview project={project} /></div>}
-      <div className={styles.projectCopy}>
-        <h3>{project.title}</h3>
-        <p className={styles.projectSubtitle}>{project.subtitle}</p>
-        <p>{project.description}</p>
-        <ul className={styles.technologies} aria-label="Technologies">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul>
-        <ResourceLinks links={links} label={`${project.title} resources`} />
-      </div>
-    </article>;
-  })}</div>;
+function ProjectCard({ project }: { project: Project }) {
+  const primaryLink = project.caseStudyHref ?? project.links[0]?.href;
+  const links = [...(project.caseStudyHref ? [{ label: "Case study", href: project.caseStudyHref }] : []), ...project.links, ...(project.video ? [{ label: "Video", href: project.video }] : [])];
+  return <article id={`project-${project.id}`} className={styles.projectRow}>
+    {project.video && project.image ? (
+      <div className={styles.preview}><ProjectVideo title={project.title} src={project.video} poster={project.image} /></div>
+    ) : primaryLink ? (
+      <a className={styles.preview} href={primaryLink} aria-label={`Explore ${project.title}`}><ProjectPreview project={project} /></a>
+    ) : <div className={styles.preview}><ProjectPreview project={project} /></div>}
+    <div className={styles.projectCopy}>
+      <h4>{project.title}</h4>
+      <p className={styles.projectSubtitle}>{project.subtitle}</p>
+      <p>{project.description}</p>
+      <ul className={styles.technologies} aria-label="Technologies">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul>
+      <ResourceLinks links={links} label={`${project.title} resources`} />
+    </div>
+  </article>;
+}
+
+export default function ProjectList({ groups }: { groups: readonly ProjectGroup[] }) {
+  return (
+    <div className={styles.projectGroups}>
+      {groups.map(({ id, label, projects }) => (
+        <section key={id} id={`projects-${id}`} aria-labelledby={`projects-${id}-heading`}>
+          <h3 className={styles.projectGroupHeading} id={`projects-${id}-heading`}>{label}</h3>
+          <div className={styles.projectList}>
+            {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
 }

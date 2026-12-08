@@ -17,6 +17,8 @@ export type Project = {
   caseStudyHref?: string;
 };
 
+export type ProjectGroup = { id: string; label: string; projects: readonly Project[] };
+
 export type Experience = {
   id: string;
   organization: string;
@@ -42,9 +44,13 @@ export const portfolioSections: readonly PortfolioSection[] = [
   { id: "contact", label: "Contact" },
 ];
 
-const projectOrder = ["AMR Software Stack", "WUWAOS", "CtrlKine-AMR", "作業系統樂觀同步機制", "Verilog FPGA Game", "Java Maze Game"];
+const projectGroups = [
+  { id: "capstone", label: "Capstone Projects", titles: ["AMR Software Stack", "CtrlKine-AMR"] },
+  { id: "open-source", label: "Open-Source Projects", titles: ["WUWAOS"] },
+  { id: "coursework", label: "Course Projects", titles: ["作業系統樂觀同步機制", "Verilog FPGA Game", "Java Maze Game"] },
+] as const;
 
-export const portfolioProjects: readonly Project[] = projectOrder.map((title) => {
+function getProject(title: string): Project {
   const source = DATA.projects.find((project) => project.title === title && !project.private);
   if (!source) throw new Error(`Missing public portfolio project: ${title}`);
   return {
@@ -57,7 +63,13 @@ export const portfolioProjects: readonly Project[] = projectOrder.map((title) =>
     image: source.image ? { src: source.image, alt: `${source.title} project overview` } : undefined,
     video: source.video || undefined,
   };
-});
+}
+
+export const portfolioProjectGroups: readonly ProjectGroup[] = projectGroups.map(({ id, label, titles }) => ({
+  id,
+  label,
+  projects: titles.map(getProject),
+}));
 
 export const portfolioExperiences: readonly Experience[] = [
   {

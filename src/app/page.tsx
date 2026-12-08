@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUp, ArrowUpRight, GraduationCap, Mail, MapPin } from "lucide-react";
 import { DATA } from "@/data/resume";
-import { portfolioContactLinks, portfolioExperiences, portfolioProjects, portfolioResources, portfolioSections } from "@/data/portfolio";
+import { portfolioContactLinks, portfolioExperiences, portfolioProjectGroups, portfolioResources, portfolioSections } from "@/data/portfolio";
 import Navigation from "@/components/portfolio/home/navigation";
 import Section from "@/components/portfolio/home/section";
 import ResourceLinks from "@/components/portfolio/home/resource-links";
@@ -45,7 +45,7 @@ export default function Page() {
         </section>
         <div id="main-content" tabIndex={-1} className={styles.content}>
           <Section id="work" title="Selected Projects" aside={<a href={DATA.contact.social.GitHub.url}>More on GitHub <ArrowUpRight aria-hidden /></a>}>
-            <ProjectList projects={portfolioProjects} />
+            <ProjectList groups={portfolioProjectGroups} />
           </Section>
           <Section id="experience" title="Experience"><ExperienceList experiences={portfolioExperiences} /></Section>
           <Section id="learning-notes" title="Engineering Notes" aside={<Link href="/blog" prefetch={false}>All articles <ArrowRight aria-hidden /></Link>}>
