@@ -404,3 +404,10 @@ button.cardLink { cursor: pointer; }
 .expertise a:hover { text-decoration: underline; }
 @media (max-width: 649px) { .expertise { grid-template-columns: 1fr; } }
 @media (max-width: 1050px) { .desktopNav { display: none; } .menu { display: block; } }
+
+@media (min-width: 650px) {
+  .featuredProjects > div:first-child { grid-column: 1 / -1; }
+  .featuredProjects > div:first-child .projectRow { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); grid-template-rows: auto; }
+  .featuredProjects > div:first-child .preview { margin: var(--space-4) 0 var(--space-4) var(--space-4); border: 1px solid var(--border); border-radius: .55rem; }
+}
+@media (max-width: 1250px) { .desktopNav { display: none; } .menu { display: block; } }

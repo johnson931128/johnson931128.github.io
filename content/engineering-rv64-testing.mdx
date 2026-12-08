@@ -1,0 +1,38 @@
+---
+title: "RV64 interpreter verification: from decode to execution"
+publishedAt: "2026-12-08"
+summary: "A reproducible test guide based on the WUWACP repository's documented Phase 1 status."
+---
+
+## Test architecture, not just successful execution
+
+A CPU interpreter changes architectural state one instruction at a time. A useful test checks the resulting program counter, registers, memory effects and faults, rather than only whether the host process exits successfully.
+
+[WUWACP](/projects/wuwacp) separates the memory interface, instruction fetch, decoder, execution and baseline CSR state.
+
+## Reproduce the documented regression
+
+```sh
+git clone https://github.com/johnson931128/WUWACP.git
+cd WUWACP
+cmake -S . -B build -G Ninja
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+The [repository README](https://github.com/johnson931128/WUWACP) records four passing local suites on December 7, 2026:
+
+| Suite | Test focus |
+| --- | --- |
+| cpu_state | GPRs, PC, reset and the x0 invariant |
+| decoder | instruction fields and illegal encodings |
+| cpu_execute | execution, mixed instruction widths and fetch boundaries |
+| csr | CSR semantics and counter retirement |
+
+These results are reported by the project, not independently rerun for this article.
+
+## Next verification boundary
+
+Local tests are necessary but do not prove compatibility with a complete RV64 machine. Differential comparison against QEMU and external instruction tests remain pending in the documented Phase 1 status. The physical bus, UART, ELF loader, privilege handling and Sv39 translation are later phases.
+
+The [interactive field viewer](/lab/riscv-decoder) illustrates basic decoding; it is not the WUWACP interpreter.

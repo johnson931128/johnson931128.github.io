@@ -11,6 +11,7 @@ import ProjectList from "@/components/portfolio/home/project-list";
 import ExperienceList from "@/components/portfolio/home/experience-list";
 import EngineeringNotes from "@/components/portfolio/home/engineering-notes";
 import Expertise from "@/components/portfolio/home/expertise";
+import EngineeringLab from "@/components/portfolio/home/engineering-lab";
 import Activity from "@/components/portfolio/home/activity";
 import styles from "@/components/portfolio/home/portfolio.module.css";
 
@@ -54,6 +55,7 @@ export default function Page() {
           <Section id="work" title="Selected Projects" aside={<a href={DATA.contact.social.GitHub.url}>More on GitHub <ArrowUpRight aria-hidden /></a>}>
             <ProjectList groups={portfolioProjectGroups} />
           </Section>
+          <Section id="lab" title="Engineering Lab"><EngineeringLab /></Section>
           <Section id="learning-notes" title="Engineering Notes" aside={<Link href="/blog" prefetch={false}>All articles <ArrowRight aria-hidden /></Link>}>
             <EngineeringNotes />
           </Section>

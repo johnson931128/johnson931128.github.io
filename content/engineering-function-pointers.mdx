@@ -1,0 +1,45 @@
+---
+title: "Function pointers and callbacks in C"
+publishedAt: "2026-12-08"
+summary: "A small runnable example of typed indirect calls and dispatch."
+---
+
+## A function address is not a function call
+
+A function pointer identifies a function of a compatible type. The declaration `int (*op)(int, int)` describes a pointer to a function accepting two integers and returning an integer. Parentheses distinguish the pointer from a declaration of a function returning a pointer.
+
+```c
+#include <stdio.h>
+
+typedef int (*binary_op)(int, int);
+static int add(int a, int b) { return a + b; }
+static int sub(int a, int b) { return a - b; }
+
+static int apply(binary_op op, int a, int b) {
+    return op(a, b);
+}
+
+int main(void) {
+    binary_op operations[] = {add, sub};
+    printf("%d\n", apply(operations[0], 7, 3));
+    printf("%d\n", apply(operations[1], 7, 3));
+    return 0;
+}
+```
+
+Save as `dispatch.c` and compile with:
+
+```sh
+cc -std=c17 -Wall -Wextra -Wpedantic dispatch.c -o dispatch
+./dispatch
+```
+
+Expected output: 10 followed by 4. This is an illustrative example, not a measured project benchmark.
+
+## Why systems code uses this pattern
+
+A callback separates the code that selects or schedules an operation from the code that implements it. Tables of compatible function pointers can express device operations or command dispatch without requiring a long conditional chain.
+
+Always check that the pointer is valid, the table index is in bounds, and the signature matches. Calling an incompatible or null function pointer has undefined behavior in C. An interrupt vector or trap entry also depends on architecture and calling conventions, so it must not be treated as an arbitrary ordinary C callback.
+
+Related: [WUWAOS case study](/projects/wuwaos).

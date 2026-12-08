@@ -2,7 +2,7 @@ import { DATA } from "@/data/resume";
 import { getCaseStudy } from "@/data/case-studies";
 
 export type PortfolioLink = { label: string; href: string };
-export type PortfolioSectionId = "about" | "expertise" | "work" | "experience" | "learning-notes" | "activity" | "contact";
+export type PortfolioSectionId = "about" | "expertise" | "work" | "experience" | "learning-notes" | "lab" | "activity" | "contact";
 export type PortfolioSection = { id: PortfolioSectionId; label: string };
 
 export type Project = {
@@ -43,6 +43,7 @@ export const portfolioSections: readonly PortfolioSection[] = [
   { id: "expertise", label: "Expertise" },
   { id: "experience", label: "Experience" },
   { id: "work", label: "Projects" },
+  { id: "lab", label: "Lab" },
   { id: "learning-notes", label: "Notes" },
   { id: "activity", label: "Activity" },
   { id: "contact", label: "Contact" },
