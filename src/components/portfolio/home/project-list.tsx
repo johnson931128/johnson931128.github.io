@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import type { Project, ProjectGroup } from "@/data/portfolio";
 import ResourceLinks from "./resource-links";
 import ProjectVideo from "./project-video";
+import ProjectHoverCard from "./project-hover-card";
 import styles from "./portfolio.module.css";
 
 function ProjectPreview({ project }: { project: Project }) {
@@ -14,7 +15,7 @@ function ProjectPreview({ project }: { project: Project }) {
 function ProjectCard({ project }: { project: Project }) {
   const primaryLink = project.caseStudyHref ?? project.links[0]?.href;
   const links = [...(project.caseStudyHref ? [{ label: "Case study", href: project.caseStudyHref }] : []), ...project.links, ...(project.video ? [{ label: "Video", href: project.video }] : [])];
-  return <article id={`project-${project.id}`} className={styles.projectRow}>
+  return <ProjectHoverCard id={`project-${project.id}`}>
     {project.video && project.image ? (
       <div className={styles.preview}><ProjectVideo title={project.title} src={project.video} poster={project.image} /></div>
     ) : primaryLink ? (
@@ -36,7 +37,7 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       </details>
     </div>
-  </article>;
+  </ProjectHoverCard>;
 }
 
 export default function ProjectList({ groups }: { groups: readonly ProjectGroup[] }) {
