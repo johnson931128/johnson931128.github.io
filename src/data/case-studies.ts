@@ -16,6 +16,20 @@ export type CaseStudy = {
 
 export const caseStudies: readonly CaseStudy[] = [
   {
+    id: "mdsbu-project", title: "MDSBU — EtherCAT Analyzer", subtitle: "Industrial communication diagnostics", status: "Industry internship · selected public materials", role: "Software engineering intern, Delta Electronics",
+    technologies: ["C#", ".NET", "EtherCAT", "PCAPNG", "TShark"],
+    problem: "Reduce the manual effort required to interpret industrial network captures by converting packet-level observations into structured device behavior, diagnostic timelines and reports.",
+    flow: ["PCAPNG capture", "Packet extraction / normalization", "Protocol and device-state analysis", "Structured results", "Diagnostic visualization"],
+    decisions: [
+      { title: "Separation of analysis stages", detail: "Keep extraction, protocol analysis, data models and presentation separate so each stage has a defined responsibility and downstream consumers receive consistent records." },
+      { title: "Reconstruction rather than packet listing", detail: "Correlate datagrams across time to explain device state transitions, process data and mailbox transactions rather than treating frames as unrelated observations." },
+      { title: "Verification and traceability", detail: "Cross-check derived results against observable packet behavior and protocol documentation; treat correctness of reconstructed information as a separate problem from successful execution." },
+    ],
+    evidence: ["Existing portfolio demonstrations show diagnostic analysis and waveform visualization.", "The public architecture presentation describes the modular analyzer design."],
+    limits: ["Company source code, internal captures, proprietary specifications and unapproved performance figures are not included.", "Additional approved visual materials may be added separately."],
+    links: [{ label: "Public demo", href: "/demos/mdsbu-ethercat-analyzer" }, { label: "Architecture presentation", href: "/slides/mdsbu-ethercat-analyzer-architecture" }],
+  },
+  {
     id: "wuwaos", title: "WUWAOS", subtitle: "An educational RISC-V operating system", status: "Working implementation · QEMU", role: "Independent systems project",
     technologies: ["C", "RISC-V assembly", "QEMU", "Sv39", "VirtIO"],
     problem: "Understand how an operating system coordinates execution, memory and persistent storage by implementing a small kernel and user programs rather than treating the OS as a black box.",

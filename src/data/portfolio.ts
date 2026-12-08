@@ -49,6 +49,7 @@ export const portfolioSections: readonly PortfolioSection[] = [
 ];
 
 const projectGroups = [
+  { id: "industry", label: "Industry Projects", titles: ["MDSBU Project"] },
   { id: "capstone", label: "Capstone Projects", titles: ["AMR Software Stack", "CtrlKine-AMR"] },
   { id: "open-source", label: "Open-Source Projects", titles: ["WUWAOS"] },
   { id: "independent", label: "Independent Projects", titles: ["WUWACP"] },
@@ -56,6 +57,7 @@ const projectGroups = [
 ] as const;
 
 const projectHighlights: Partial<Record<string, NonNullable<Project["highlight"]>>> = {
+  "MDSBU Project": { outcome: "Developing industrial EtherCAT diagnostic tooling at Delta Electronics.", evidence: "Selected demos show analysis and waveform visualization; company source code is not published." },
   "AMR Software Stack": {
     outcome: "Deployed a ROS 2 navigation stack on a physical mobile robot.",
     evidence: "Integrated LiDAR, Nav2, and ESP32/micro-ROS. Verified the robot’s scan, odometry, velocity commands, and TF data flows.",
@@ -111,7 +113,7 @@ export const portfolioExperiences: readonly Experience[] = [
     location: work.location,
     period: { start: work.start, end: work.end },
     logo: work.logoUrl,
-    links: work.links.map((link) => ({ label: link.type, href: link.href })),
+    links: [{ label: "Engineering case study", href: "/projects/mdsbu-project" }, ...work.links.map((link) => ({ label: link.type, href: link.href }))],
   })),
   {
     id: "ncku-graduate-education",
