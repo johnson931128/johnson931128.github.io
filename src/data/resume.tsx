@@ -51,7 +51,7 @@ export const DATA = {
   currentStatus:
     "Current work spans EtherCAT tooling and agent workflows, AMR simulation and navigation, and systems programming.",
   avatarUrl: "",
-  skills: [],
+  skills: ["C", "C++", "C#", "Python", "Java", "Verilog", "Linux", "ROS 2", "RISC-V", "EtherCAT", "Git", "CMake"],
   navbar: [] as NavigationItem[],
   contact: {
     email: "fanj631@gmail.com",
@@ -84,10 +84,10 @@ export const DATA = {
       location: "Tainan, Taiwan",
       title: "Software Engineering Intern",
       logoUrl: "/brands/delta-electronics.png",
-      start: "2026",
-      end: "2027",
+      start: "Jul 2026",
+      end: "Present",
       description:
-        "Working on software tooling related to industrial communication, including EtherCAT analysis and agent-assisted engineering workflows.",
+        "Developing industrial communication analysis software in C#/.NET. Work includes extracting and normalizing captured EtherCAT datagrams, reconstructing device states and protocol behavior, and organizing diagnostic results into timelines and reports. Focus areas include modular interfaces, traceable data processing, and verification.",
       links: [
         demoLink("/demos/mdsbu-ethercat-analyzer"),
         slidesLink("/slides/mdsbu-ethercat-analyzer-architecture"),

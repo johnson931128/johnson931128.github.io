@@ -10,6 +10,7 @@ import ResourceLinks from "@/components/portfolio/home/resource-links";
 import ProjectList from "@/components/portfolio/home/project-list";
 import ExperienceList from "@/components/portfolio/home/experience-list";
 import EngineeringNotes from "@/components/portfolio/home/engineering-notes";
+import Expertise from "@/components/portfolio/home/expertise";
 import Activity from "@/components/portfolio/home/activity";
 import styles from "@/components/portfolio/home/portfolio.module.css";
 
@@ -34,7 +35,8 @@ export default function Page() {
             <p className={styles.tagline}>Systems Software · Embedded Systems · Robotics</p>
           </div>
           <div className={styles.biography}>
-            <p>Engineering Science student at NCKU. Project work spans a RISC-V operating system, real-robot navigation, and EtherCAT tooling.</p>
+            <p>Engineering Science senior at National Cheng Kung University, with hands-on experience in systems software, embedded robotics, and industrial communication.</p>
+            <p>Incoming graduate student in Computer Science and Applications at NCKU. Interested in software and systems engineering internships.</p>
           </div>
           <ul className={`${styles.links} ${styles.introActions}`} aria-label="Portfolio and résumé">
             <li><a href="#work" className={styles.primary}>View Projects <ArrowRight size={15} aria-hidden /></a></li>
@@ -47,17 +49,18 @@ export default function Page() {
           <ResourceLinks links={portfolioContactLinks} label="Contact and profiles" />
         </section>
         <div id="main-content" tabIndex={-1} className={styles.content}>
+          <Section id="expertise" title="Technical Expertise"><Expertise /></Section>
+          <Section id="experience" title="Experience"><ExperienceList experiences={portfolioExperiences} /></Section>
           <Section id="work" title="Selected Projects" aside={<a href={DATA.contact.social.GitHub.url}>More on GitHub <ArrowUpRight aria-hidden /></a>}>
             <ProjectList groups={portfolioProjectGroups} />
           </Section>
-          <Section id="experience" title="Experience"><ExperienceList experiences={portfolioExperiences} /></Section>
           <Section id="learning-notes" title="Engineering Notes" aside={<Link href="/blog" prefetch={false}>All articles <ArrowRight aria-hidden /></Link>}>
             <EngineeringNotes />
           </Section>
           <Section id="activity" title="Activity"><Activity /></Section>
           <Section id="contact" title="Contact">
             <div className={styles.contact}>
-              <p>For conversations about software, systems, and engineering projects.</p>
+              <p>Open to conversations about software engineering internships, systems research, and engineering projects.</p>
               <a className={styles.email} href={`mailto:${DATA.contact.email}`}><Mail aria-hidden />{DATA.contact.email}</a>
               <ResourceLinks links={portfolioContactLinks.filter((link) => link.label !== "Email")} label="Social profiles" />
             </div>

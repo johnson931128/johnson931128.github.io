@@ -1,7 +1,7 @@
 import { DATA } from "@/data/resume";
 
 export type PortfolioLink = { label: string; href: string };
-export type PortfolioSectionId = "about" | "work" | "experience" | "learning-notes" | "activity" | "contact";
+export type PortfolioSectionId = "about" | "expertise" | "work" | "experience" | "learning-notes" | "activity" | "contact";
 export type PortfolioSection = { id: PortfolioSectionId; label: string };
 
 export type Project = {
@@ -39,8 +39,9 @@ export const portfolioResources: { cv?: PortfolioLink; portrait?: { src: string;
 
 export const portfolioSections: readonly PortfolioSection[] = [
   { id: "about", label: "About" },
-  { id: "work", label: "Projects" },
+  { id: "expertise", label: "Expertise" },
   { id: "experience", label: "Experience" },
+  { id: "work", label: "Projects" },
   { id: "learning-notes", label: "Notes" },
   { id: "activity", label: "Activity" },
   { id: "contact", label: "Contact" },
@@ -91,7 +92,7 @@ export const portfolioExperiences: readonly Experience[] = [
     kind: "education",
     organization: "National Cheng Kung University",
     role: "B.Eng. in Engineering Science",
-    description: "Undergraduate studies in the Department of Engineering Science.",
+    description: "Selected coursework: operating systems, algorithms, computer organization and assembly, control systems, digital logic, and VLSI circuit design.",
     location: "Tainan, Taiwan",
     period: { start: "Sep 2023", end: "Jun 2027 (expected)" },
     logo: "/brands/ncku.jpg",
@@ -113,7 +114,7 @@ export const portfolioExperiences: readonly Experience[] = [
     kind: "education",
     organization: "National Cheng Kung University",
     role: "Master’s Program in Engineering Science",
-    description: "Computer Science and Applications Track (資訊工程與應用組)",
+    description: "Computer Science and Applications Track (資訊工程與應用組). Incoming graduate student; research interests include systems software and distributed systems.",
     location: "Tainan, Taiwan",
     period: { start: "Admitted" },
     logo: "/brands/ncku.jpg",

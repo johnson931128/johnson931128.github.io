@@ -394,3 +394,13 @@ button.cardLink { cursor: pointer; }
     height: calc(var(--hover-lift) + var(--parent-lift, 0px));
   }
 }
+
+.expertise { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; }
+.expertise article { min-width: 0; padding: .95rem 0; border-top: 1px solid var(--border); }
+.expertise h3 { font-weight: 650; font-size: 1rem; }
+.expertise p { font-size: .87rem; color: var(--muted-foreground); margin-block: .3rem; }
+.expertise .expertiseTools { color: var(--foreground); font-size: .8rem; }
+.expertise a { display: inline-block; margin-top: .3rem; font-size: .83rem; font-weight: 600; color: var(--primary); }
+.expertise a:hover { text-decoration: underline; }
+@media (max-width: 649px) { .expertise { grid-template-columns: 1fr; } }
+@media (max-width: 1050px) { .desktopNav { display: none; } .menu { display: block; } }
