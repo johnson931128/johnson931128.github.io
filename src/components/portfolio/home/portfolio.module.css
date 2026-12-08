@@ -118,7 +118,6 @@
 
 .experienceGroups { display: grid; gap: var(--space-6); }
 .industryExperience .experienceRow {
-  border-inline-start: 3px solid var(--ring);
   background: var(--secondary);
 }
 .industryExperience .experienceItem::before { background: var(--ring); }
