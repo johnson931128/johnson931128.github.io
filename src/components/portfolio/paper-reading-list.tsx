@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./home/portfolio.module.css";
 import { paperReadings } from "@/data/paper-readings";
 
 export default function PaperReadingList() {
@@ -7,7 +8,7 @@ export default function PaperReadingList() {
     <p className="text-sm leading-relaxed text-muted-foreground">Research papers and technical reading notes, organized by research area rather than course chapter.</p>
     {categories.map(category => <div key={category} className="space-y-3">
       <h3 className="text-sm font-semibold text-primary">{category}</h3>
-      {paperReadings.filter(paper => paper.category === category).map(paper => <article key={paper.id} className="space-y-3 border-t border-border py-4">
+      {paperReadings.filter(paper => paper.category === category).map(paper => <article key={paper.id} className={`space-y-3 ${styles.paperCard}`}>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs font-medium text-muted-foreground">
           <span className="font-mono">{paper.venue} {paper.year}</span>
           <span>Reading notes available</span>

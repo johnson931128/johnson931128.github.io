@@ -7,7 +7,7 @@ import styles from "./portfolio.module.css";
 const previewDelay = 130;
 const closeDelay = 170;
 
-export default function SubjectDisclosure({ title, children }: { title: string; children: ReactNode }) {
+export default function SubjectDisclosure({ title, children, tone }: { title: string; children: ReactNode; tone?: "blue" | "gold" | "red" | "orange" }) {
   const details = useRef<HTMLDetailsElement>(null);
   const pinned = useRef(false);
   const dismissed = useRef(false);
@@ -30,7 +30,7 @@ export default function SubjectDisclosure({ title, children }: { title: string; 
   }
 
   return (
-    <details ref={details} className={styles.subject}
+    <details ref={details} className={styles.subject} data-tone={tone}
       onPointerEnter={cancelPending}
       onPointerLeave={(event) => {
         if (event.pointerType !== "mouse") return;

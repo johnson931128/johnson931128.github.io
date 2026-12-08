@@ -66,6 +66,24 @@
   --input: var(--border);
   --ring: #916019;
   --hover-border: #c6a76c;
+
+  /* Portfolio palette: quiet surfaces, stronger companion inks. */
+  --tone-blue-surface: #eaf1fb;
+  --tone-blue-soft: #f3f7fd;
+  --tone-blue-ink: #244c82;
+  --tone-blue-border: #d4e1f2;
+  --tone-gold-surface: #f7edcf;
+  --tone-gold-soft: #fcf7e9;
+  --tone-gold-ink: #75501c;
+  --tone-gold-border: #e9dcb8;
+  --tone-red-surface: #f6e4e2;
+  --tone-red-soft: #fcf0ee;
+  --tone-red-ink: #913d3b;
+  --tone-red-border: #ebcfcb;
+  --tone-orange-surface: #fae8d6;
+  --tone-orange-soft: #fff4e9;
+  --tone-orange-ink: #934a20;
+  --tone-orange-border: #efd8c2;
   --shadow-ink: 20 38 66;
   --space-1: .25rem;
   --space-2: .5rem;

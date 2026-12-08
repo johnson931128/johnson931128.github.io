@@ -13,7 +13,7 @@ const labs = [
 export default function EngineeringLab() {
   return <>
     <p className={styles.sectionIntro}>Focused experiments and reproducible checks. Interactive models are educational illustrations, separate from project implementations.</p>
-    <div className={styles.expertise}>{labs.map(lab => <article key={lab.title}>
+    <div className={styles.expertise}>{labs.map(lab => <article key={lab.title} data-tone={lab.label === "Interactive model" ? "orange" : lab.label === "Repository test" ? "blue" : "gold"}>
       <p className={styles.expertiseTools}>{lab.label}</p>
       <h3><Link href={lab.href}>{lab.title} ↗</Link></h3>
       <p>{lab.detail}</p>
