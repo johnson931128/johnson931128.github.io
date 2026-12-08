@@ -32,7 +32,7 @@ function ProjectCard({ project, category }: { project: Project; category?: strin
         </>
       )}
       <ResourceLinks links={links} label={`${project.title} resources`} />
-      <details className={styles.projectDetails}>
+      <details className={styles.projectDetails} name={category ? "featured-project-details" : undefined}>
         <summary aria-label={`Details for ${project.title}`}>Details <ChevronDown size={16} aria-hidden /></summary>
         <div className={styles.disclosureClip}>
           <div className={styles.projectDetailsContent}>

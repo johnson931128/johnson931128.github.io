@@ -50,6 +50,7 @@
 .featuredProjects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: var(--space-4);
 }
 .featuredProjects > div { display: grid; min-width: 0; scroll-margin-top: 5.25rem; }
@@ -334,6 +335,9 @@ button.cardLink { cursor: pointer; }
       transition: grid-template-rows var(--motion-disclosure), opacity var(--motion-ui), content-visibility var(--motion-disclosure) allow-discrete;
     }
     :is(.subject, .quotes, .projectDetails)[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
+    .featuredProjects:has(.projectDetails[open]) .projectDetails:not([open])::details-content {
+      transition: grid-template-rows var(--motion-disclosure), content-visibility var(--motion-disclosure) allow-discrete;
+    }
     :is(.subject, .quotes, .projectDetails):not([open]) .disclosureClip { visibility: hidden; transition: visibility var(--motion-disclosure) allow-discrete; }
     .disclosureClip { min-block-size: 0; overflow: clip; }
 
