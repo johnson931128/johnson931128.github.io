@@ -222,7 +222,7 @@ export const LEARNING_NOTE_SUBJECTS: readonly LearningNoteSubject[] = [
   {
     slug: "distributed-systems",
     title: "Distributed Systems",
-    description: "Logical clocks, fault tolerance, consensus, replication, distributed storage, stream processing, and paper notes.",
+    description: "Logical clocks, fault tolerance, consensus, replication, distributed storage and stream processing.",
     source: "GitHub",
     notes: [
       {
@@ -290,12 +290,6 @@ export const LEARNING_NOTE_SUBJECTS: readonly LearningNoteSubject[] = [
         title: "Glossary — 全課程名詞大全",
         group: null,
         url: `${DISTRIBUTED_SYSTEMS_BASE_URL}glossary.md`,
-      },
-      {
-        slug: "amazon-dynamo-sosp2007",
-        title: "Dynamo — Amazon’s Highly Available Key-value Store (SOSP 2007)",
-        group: null,
-        url: `${DISTRIBUTED_SYSTEMS_BASE_URL}amazon-dynamo-sosp2007.md`,
       },
     ],
   },

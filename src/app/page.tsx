@@ -12,6 +12,7 @@ import ExperienceList from "@/components/portfolio/home/experience-list";
 import EngineeringNotes from "@/components/portfolio/home/engineering-notes";
 import Expertise from "@/components/portfolio/home/expertise";
 import EngineeringLab from "@/components/portfolio/home/engineering-lab";
+import PaperReadingList from "@/components/portfolio/paper-reading-list";
 import Activity from "@/components/portfolio/home/activity";
 import styles from "@/components/portfolio/home/portfolio.module.css";
 
@@ -58,6 +59,9 @@ export default function Page() {
           <Section id="lab" title="Engineering Lab"><EngineeringLab /></Section>
           <Section id="learning-notes" title="Engineering Notes" aside={<Link href="/blog" prefetch={false}>All articles <ArrowRight aria-hidden /></Link>}>
             <EngineeringNotes />
+          </Section>
+          <Section id="paper-reading" title="Paper Reading" aside={<Link href="/papers" prefetch={false}>All papers <ArrowRight aria-hidden /></Link>}>
+            <PaperReadingList />
           </Section>
           <Section id="activity" title="Activity"><Activity /></Section>
           <Section id="contact" title="Contact">
