@@ -33,6 +33,8 @@
 .identity h1 span { display: block; font-size: 1.22rem; letter-spacing: .09em; line-height: 1.5; font-weight: 540; color: var(--muted-foreground); margin-top: .6rem; }
 .tagline { max-width: 25ch; margin: var(--space-6) 0 var(--space-4); color: var(--primary); font-weight: 580; font-size: clamp(1.1rem, 1.45vw, 1.35rem); line-height: 1.4; letter-spacing: -.025em; }
 .biography { display: grid; gap: .65rem; max-width: 60ch; font-size: .97rem; color: var(--muted-foreground); line-height: 1.75; }
+.introActions { margin-top: var(--space-6); }
+.about .introActions a { min-height: 2.75rem; padding-inline: .8rem; }
 .facts { display: grid; gap: .45rem; border-top: 1px solid var(--border); margin-block: var(--space-6) var(--space-4); padding-top: var(--space-4); }
 .facts li { display: flex; align-items: baseline; gap: .55rem; font-size: .84rem; }
 .facts svg { width: 1rem; height: 1rem; align-self: flex-start; margin-top: .18rem; flex: none; color: var(--primary); }
@@ -145,7 +147,8 @@
 }
 @media (min-width: 700px) and (max-width: 1023px) {
   .about { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: 1rem 2rem; }
-  .facts { grid-column: 1; grid-row: 2; margin: 0; }
+  .facts { grid-column: 1; grid-row: 3; margin: 0; }
+  .introActions { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
   .about .links { align-self: end; }
 }
 @media (max-width: 799px) {

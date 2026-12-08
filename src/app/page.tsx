@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUp, ArrowUpRight, GraduationCap, Mail, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, Download, GraduationCap, Mail, MapPin } from "lucide-react";
 import { DATA } from "@/data/resume";
 import { portfolioContactLinks, portfolioExperiences, portfolioProjectGroups, portfolioResources, portfolioSections } from "@/data/portfolio";
 import Navigation from "@/components/portfolio/home/navigation";
@@ -31,17 +31,20 @@ export default function Page() {
           {portrait && <Image className={styles.portrait} src={portrait.src} alt={portrait.alt} width={120} height={150} />}
           <div className={styles.identity}>
             <h1 id="about-heading">{DATA.name} <span lang="zh-Hant">{DATA.nameZh}</span></h1>
-            <p className={styles.tagline}>Software systems, embedded development &amp; robotics.</p>
+            <p className={styles.tagline}>Systems Software · Embedded Systems · Robotics</p>
           </div>
           <div className={styles.biography}>
-            <p>{DATA.summary}</p>
-            <p>{DATA.currentStatus}</p>
+            <p>Engineering Science student at NCKU. Project work spans a RISC-V operating system, real-robot navigation, and EtherCAT tooling.</p>
           </div>
+          <ul className={`${styles.links} ${styles.introActions}`} aria-label="Portfolio and résumé">
+            <li><a href="#work" className={styles.primary}>View Projects <ArrowRight size={15} aria-hidden /></a></li>
+            {cv && <li><a href={cv.href} download><Download size={15} aria-hidden />Download CV</a></li>}
+          </ul>
           <ul className={styles.facts}>
             <li><GraduationCap aria-hidden />{DATA.educationLine}</li>
             <li><MapPin aria-hidden />{DATA.location}</li>
           </ul>
-          <ResourceLinks links={[...portfolioContactLinks, ...(cv ? [cv] : [])]} label="Contact and profiles" primary="Email" />
+          <ResourceLinks links={portfolioContactLinks} label="Contact and profiles" />
         </section>
         <div id="main-content" tabIndex={-1} className={styles.content}>
           <Section id="work" title="Selected Projects" aside={<a href={DATA.contact.social.GitHub.url}>More on GitHub <ArrowUpRight aria-hidden /></a>}>
