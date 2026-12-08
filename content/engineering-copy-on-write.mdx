@@ -1,0 +1,31 @@
+---
+title: "Copy-on-write fork: from page sharing to page faults"
+publishedAt: "2026-12-08"
+summary: "An implementation-oriented guide to WUWAOS virtual memory and validation boundaries."
+---
+
+## The cost of eager copying
+
+A conventional eager fork duplicates writable process memory before the child executes. Copy-on-write instead initially maps shared resident frames and delays allocation until a process writes to a shared writable page.
+
+## Follow the state transition
+
+1. Parent and child share the resident frame; mappings that were writable are protected against writes.
+2. A write triggers a page fault. The handler distinguishes a valid COW mapping from other protection faults.
+3. If multiple mappings remain, allocate a new frame, copy the contents, update the writer's mapping and release its reference to the original frame.
+4. If only one mapping remains, write permission can be restored without copying.
+
+Reference counts, page table updates, TLB invalidation and failure handling matter as much as the copying itself. Read-only code is not automatically writable merely because a process was forked.
+
+## Project evidence
+
+WUWAOS documents its COW design and a focused QEMU regression. The project specification also discusses swap behavior and the eager-fork comparison.
+
+```sh
+make test-cow
+```
+
+Run from the configured WUWAOS build environment. The command is a published regression entry point, not a new result measured for this article.
+
+- [WUWAOS case study](/projects/wuwaos)
+- [COW implementation and validation specification](https://github.com/johnson931128/WUWAOS/blob/main/docs/SPEC-35-copy-on-write.md)

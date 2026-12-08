@@ -6,7 +6,7 @@ const areas = [
   { title: "Embedded systems & robotics", tools: "ROS 2 · ESP32 · Raspberry Pi · Python", evidence: "Hardware interfaces, sensor data flows, navigation and robot deployment.", href: "/projects/amr-software-stack", link: "AMR Software Stack" },
   { title: "Industrial software", tools: "C# · .NET · EtherCAT · TShark", evidence: "Packet normalization, device state reconstruction and diagnostic tooling.", href: "/projects/mdsbu-project", link: "Delta Electronics · MDSBU" },
   { title: "C++ application development", tools: "C++ · SFML · CMake · Git", evidence: "Modular simulation, motion models, configuration and testable interfaces.", href: "/projects/ctrlkine-amr", link: "CtrlKine-AMR" },
-  { title: "Digital design", tools: "Verilog · FPGA · VGA · VLSI coursework", evidence: "Timing control, peripheral integration and hardware debugging.", href: "/projects/verilog-fpga-game", link: "FPGA game" },
+  { title: "Digital design", tools: "Verilog · FPGA · VGA · VLSI coursework", evidence: "Timing control, peripheral integration, ALU/FPU testbenches and CPU pipeline coursework.", href: "/projects/verilog-fpga-game", link: "FPGA game" },
   { title: "Distributed systems & networking", tools: "TCP sockets · concurrency · distributed systems coursework", evidence: "Course projects and ongoing study of coordination and consistency.", href: "/notes/distributed-systems", link: "Study notes" },
 ] as const;
 

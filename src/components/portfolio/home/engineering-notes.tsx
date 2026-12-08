@@ -17,9 +17,9 @@ function noteLabel(note: LearningNote) {
 }
 
 export default function EngineeringNotes() {
-  const posts = [...allPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3);
+  const posts = [...allPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 5);
   return <>
-    <p className={styles.sectionIntro}>Working notes on robotics, computer architecture, operating systems, and distributed systems.</p>
+    <p className={styles.sectionIntro}>Subject indexes for foundational study, paired with technical articles that connect engineering principles to implementations.</p>
     <div className={styles.noteList}>
       {LEARNING_NOTE_SUBJECTS.map((subject) => (
         <SubjectDisclosure key={subject.slug} title={subject.title}>
@@ -47,10 +47,10 @@ export default function EngineeringNotes() {
       ))}
     </div>
     {posts.length > 0 && <div className={styles.articles}>
-      <h3>From the notebook</h3>
+      <h3>Technical articles</h3>
       <ul>{posts.map((post) => <li key={post._meta.path}>
         <time dateTime={post.publishedAt}>{post.publishedAt}</time>
-        <Link href={`/blog/${post._meta.path.replace(/\.mdx$/, "")}`} prefetch={false}>{post.title}</Link>
+        <Link href={`/blog/${post._meta.path.replace(/\.mdx$/, "")}`} prefetch={false}>{post.title}<span className="block text-xs text-muted-foreground">{post.summary}</span></Link>
       </li>)}</ul>
     </div>}
   </>;

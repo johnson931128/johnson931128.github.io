@@ -1,0 +1,24 @@
+---
+title: "Packet analysis versus protocol-state reconstruction"
+publishedAt: "2026-12-08"
+summary: "A conceptual industrial communication note, separate from proprietary implementation."
+---
+
+## Observations and derived state
+
+A capture contains timestamped observations. A diagnostic tool must distinguish fields directly observed in packets from states inferred by correlating multiple observations.
+
+A useful design separates capture decoding, normalization, protocol interpretation and presentation. Normalize values and timestamps before state reconstruction. Retain references to original observations so that a derived transition can be investigated.
+
+## Validation questions
+
+- Are addressing and direction interpreted consistently?
+- Are repeated, missing or truncated observations handled explicitly?
+- Can a derived state be traced back to the contributing evidence?
+- Does a missing observation mean unknown, rather than automatically meaning a device fault?
+
+A plausible timeline is not sufficient proof that an analysis is correct. Small controlled examples can exercise edge cases before larger captures are examined.
+
+This note describes general engineering principles, not the internals of a company tool. No proprietary source code, captures, specifications or performance measurements are included.
+
+Related: [MDSBU industrial project](/projects/mdsbu-project).

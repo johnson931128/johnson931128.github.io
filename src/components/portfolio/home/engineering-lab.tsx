@@ -7,6 +7,7 @@ const labs = [
   { label: "Repository test", title: "CPU interpreter regression", detail: "Reproduce the four local CTest suites reported by WUWACP; differential tests remain pending.", href: "/blog/engineering-rv64-testing", related: "/projects/wuwacp", project: "WUWACP" },
   { label: "Repository test", title: "Copy-on-write fork", detail: "Read the regression procedure and compare shared page mappings with eager copying.", href: "https://github.com/johnson931128/WUWAOS/blob/main/docs/SPEC-35-copy-on-write.md", related: "/projects/wuwaos", project: "WUWAOS" },
   { label: "Runnable example", title: "C function pointers and callbacks", detail: "Trace how typed function pointers select an operation at runtime.", href: "/blog/engineering-function-pointers", related: "/projects/wuwaos", project: "Systems software" },
+  { label: "Coursework evidence", title: "ALU, FPU and CPU pipeline design", detail: "SystemVerilog coursework includes arithmetic modules, testbenches, decode, forwarding and hazard control. See repository for actual scope and reports.", href: "https://github.com/johnson931128/VSD", related: "/notes/computer-organization", project: "Computer organization" },
   { label: "Course implementation", title: "Optimistic synchronization", detail: "Explore validate/retry with fine-grained locking and concurrent state updates.", href: "/projects/optimistic-synchronization", related: "/demos/optimistic-synchronization", project: "Demo" },
 ] as const;
 export default function EngineeringLab() {

@@ -1,0 +1,30 @@
+---
+title: "From simulation to robot: ROS 2 interface boundaries"
+publishedAt: "2026-12-08"
+summary: "How command, odometry, TF and sensor interfaces connect navigation to hardware."
+---
+
+## Keep navigation separate from actuation
+
+A navigation stack should produce a desired robot motion rather than encode the details of a motor driver. On the AMR platform, the hardware-facing layer translates velocity commands into vehicle control and publishes sensor and motion feedback.
+
+| Interface | Responsibility |
+| --- | --- |
+| Velocity command | Desired motion from navigation or teleoperation |
+| Odometry | Estimated motion and pose from feedback |
+| TF | Coordinate-frame relationships used by downstream modules |
+| Laser scan | Range measurements for mapping and localization |
+
+The same interface contract can be implemented by simulation or a physical platform. That does not mean both have identical behavior: sensor noise, wheel slip, timing and motor response can differ significantly.
+
+## A practical validation sequence
+
+Inspect whether the scan stream is present and stable, whether odometry changes consistently with motion, and whether TF connects the expected frames. Then validate localization and navigation in increasingly demanding environments.
+
+Separately verify the mission state machine. A successful single-floor navigation demonstration does not prove that map switching, floor transitions or a complete physical multi-floor mission work.
+
+The capstone records simulation navigation and sensor/mapping validation, with physical stability and full mission validation remaining improvement areas.
+
+- [AMR case study](/projects/amr-software-stack)
+- [Ideal differential-drive model](/lab/differential-drive)
+- [CtrlKine-AMR simulator](/projects/ctrlkine-amr)
