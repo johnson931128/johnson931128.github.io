@@ -1,0 +1,29 @@
+---
+title: "EtherCAT Frame Processing"
+publishedAt: "2026-12-08"
+summary: "從 on-the-fly processing 理解 EPU 與 Port 轉送。"
+---
+
+> 根據既有 EtherCAT 閱讀筆記整理。僅收錄通用協定知識與教學示例，非企業工具規格。
+
+## On-the-fly Processing
+
+ESC 不必等待整個 frame 儲存完成才開始處理。Frame bits 持續進入時，EtherCAT Processing Unit（EPU）可檢查 Datagram、讀寫相關資料，再往下一個 Port 轉送。
+
+```text
+Frame reception → EPU → data/register access → forwarding
+```
+
+ESC 仍可能有小型接收 FIFO 和轉送延遲；on-the-fly 不代表完全沒有 Buffer 或延遲。
+
+## Direct Mode 與 Addressing Mode
+
+Direct Mode 描述 ESC 對 Ethernet frame 的處理方式，與 APRD、FPRD、LRW 等 Datagram 命令的位址模式不同。
+
+Port 的 Link 與 Loop-back 狀態也影響 frame 行經的實際路徑，因此解讀網路行為時應區分物理連線、轉送路徑與 Datagram 命令。
+
+## 參考資料
+
+ET1100 documentation, Section I — Technology, Version 1.9, Chapter 3（既有閱讀筆記所列來源）。
+
+[返回 EtherCAT 筆記索引](/notes/ethercat) · [工程專案](/projects/mdsbu-project)

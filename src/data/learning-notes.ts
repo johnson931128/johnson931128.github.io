@@ -3,7 +3,9 @@ export type LearningNoteSubjectSlug =
   | "ros-2"
   | "operating-systems"
   | "distributed-systems"
-  | "amr";
+  | "amr"
+  | "wuwaos"
+  | "ethercat";
 
 export type LearningNote = {
   slug: string;
@@ -17,7 +19,7 @@ export type LearningNoteSubject = {
   slug: LearningNoteSubjectSlug;
   title: string;
   description: string;
-  source?: "GitHub" | "HackMD";
+  source?: "GitHub" | "HackMD" | "Documentation" | "Portfolio";
   notes: readonly LearningNote[];
 };
 
@@ -296,6 +298,141 @@ export const LEARNING_NOTE_SUBJECTS: readonly LearningNoteSubject[] = [
         url: `${DISTRIBUTED_SYSTEMS_BASE_URL}amazon-dynamo-sosp2007.md`,
       },
     ],
+  },
+  {
+    "slug": "wuwaos",
+    "title": "WUWAOS",
+    "description": "現行規格、作業系統理論與 RISC-V 核心實作，保留原始文件網站的章節及互動教材。",
+    "source": "Documentation",
+    "notes": [
+      {
+        "slug": "00-overview",
+        "title": "Chapter 00 — 專案簡介與系統架構",
+        "url": "https://johnson931128.github.io/WUWAOS/spec/00-overview.html",
+        "group": "現行規格"
+      },
+      {
+        "slug": "01-running",
+        "title": "Chapter 01 — 如何執行：啟動、建置與驗證",
+        "url": "https://johnson931128.github.io/WUWAOS/spec/01-running.html",
+        "group": "現行規格"
+      },
+      {
+        "slug": "02-traps-and-syscalls",
+        "title": "Chapter 02 — 從使用者程式進入核心",
+        "url": "https://johnson931128.github.io/WUWAOS/spec/02-traps-and-syscalls.html",
+        "group": "現行規格"
+      },
+      {
+        "slug": "03-processes-and-threads",
+        "title": "Chapter 03 — 行程與執行緒",
+        "url": "https://johnson931128.github.io/WUWAOS/spec/03-processes-and-threads.html",
+        "group": "現行規格"
+      },
+      {
+        "slug": "04-scheduling",
+        "title": "Chapter 04 — 誰先跑：排程、狀態與多 Hart",
+        "url": "https://johnson931128.github.io/WUWAOS/spec/04-scheduling.html",
+        "group": "現行規格"
+      },
+      {
+        "slug": "05-synchronization-problems",
+        "title": "Chapter 05 — 為什麼要同步",
+        "url": "https://johnson931128.github.io/WUWAOS/spec/05-synchronization-problems.html",
+        "group": "現行規格"
+      },
+      {
+        "slug": "06-synchronization-tools",
+        "title": "Chapter 06 — 同步工具怎麼做",
+        "url": "https://johnson931128.github.io/WUWAOS/spec/06-synchronization-tools.html",
+        "group": "現行規格"
+      },
+      {
+        "slug": "07-io",
+        "title": "Chapter 07 — 資料怎麼進出：I/O 與磁碟",
+        "url": "https://johnson931128.github.io/WUWAOS/spec/07-io.html",
+        "group": "現行規格"
+      },
+      {
+        "slug": "08-virtual-memory",
+        "title": "Chapter 08 — 頁面、虛擬記憶體與 COW",
+        "url": "https://johnson931128.github.io/WUWAOS/spec/08-virtual-memory.html",
+        "group": "現行規格"
+      },
+      {
+        "slug": "09-filesystem",
+        "title": "Chapter 09 — 資料怎麼存下來：WUFS 與磁碟復原",
+        "url": "https://johnson931128.github.io/WUWAOS/spec/09-filesystem.html",
+        "group": "現行規格"
+      },
+      {
+        "slug": "glossary",
+        "title": "名詞表",
+        "url": "https://johnson931128.github.io/WUWAOS/spec/glossary.html",
+        "group": "教材與參考"
+      },
+      {
+        "slug": "labs",
+        "title": "互動教學",
+        "url": "https://johnson931128.github.io/WUWAOS/topics/labs.html",
+        "group": "教材與參考"
+      },
+      {
+        "slug": "history",
+        "title": "原始規格與驗收紀錄",
+        "url": "https://johnson931128.github.io/WUWAOS/history.html",
+        "group": "教材與參考"
+      },
+      {
+        "slug": "code-guide",
+        "title": "程式碼導覽",
+        "url": "https://johnson931128.github.io/WUWAOS/CODE_GUIDE.html",
+        "group": "教材與參考"
+      }
+    ]
+  },
+  {
+    "slug": "ethercat",
+    "title": "EtherCAT",
+    "description": "工業通訊協定閱讀筆記：ESC、Datagram、FMMU、SyncManager 與 AL State Machine。僅收錄一般協定知識，不包含企業內部實作。",
+    "source": "Portfolio",
+    "notes": [
+      {
+        "slug": "esc-architecture",
+        "title": "Chapter 01 — EtherCAT Slave Controller 基本架構",
+        "url": "/blog/ethercat-esc-architecture"
+      },
+      {
+        "slug": "datagram-addressing",
+        "title": "Chapter 02 — Datagram、Addressing Mode 與 Working Counter",
+        "url": "/blog/ethercat-datagram-addressing"
+      },
+      {
+        "slug": "frame-processing",
+        "title": "Chapter 03 — EtherCAT Frame Processing",
+        "url": "/blog/ethercat-frame-processing"
+      },
+      {
+        "slug": "fmmu",
+        "title": "Chapter 04 — Fieldbus Memory Management Unit (FMMU)",
+        "url": "/blog/ethercat-fmmu"
+      },
+      {
+        "slug": "syncmanager",
+        "title": "Chapter 05 — SyncManager 與 Buffer 管理",
+        "url": "/blog/ethercat-syncmanager"
+      },
+      {
+        "slug": "al-state-registers",
+        "title": "Chapter 06 — AL State Machine 與 AL Registers",
+        "url": "/blog/ethercat-al-state-registers"
+      },
+      {
+        "slug": "protocol-analysis",
+        "title": "Packet analysis versus protocol-state reconstruction",
+        "url": "/blog/engineering-protocol-analysis"
+      }
+    ]
   },
   {
     slug: "amr",

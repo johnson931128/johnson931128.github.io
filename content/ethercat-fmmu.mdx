@@ -1,0 +1,31 @@
+---
+title: "Fieldbus Memory Management Unit (FMMU)"
+publishedAt: "2026-12-08"
+summary: "Logical Process Image 與 ESC Local Address 的映射。"
+---
+
+> 根據既有 EtherCAT 閱讀筆記整理。僅收錄通用協定知識與教學示例，非企業工具規格。
+
+## FMMU 的用途
+
+FMMU 將 MainDevice 使用的 32-bit Logical Address 映射到 ESC 內部的 16-bit Local Address。FMMU 保存的是映射規則，而不是 Process Data 本身。
+
+## 示意範例
+
+| Logical Address | 裝置 | ESC Local Address |
+| --- | --- | --- |
+| 0x1000–0x1001 | Slave 1 | 0x1000–0x1001 |
+| 0x1002–0x1003 | Slave 2 | 0x1000–0x1001 |
+| 0x1004–0x1005 | Slave 3 | 0x1000–0x1001 |
+
+同一個六位元組的 Logical Datagram 經過三個裝置時，各裝置只處理符合其有效映射與存取方向的部分。這是教學示意，不是真實裝置配置。
+
+## 與 SyncManager 的分工
+
+FMMU 回答「這個 Logical Address 對應哪個 Local Address？」；SyncManager 回答「雙方如何交換這段 Local RAM 的資料？」。
+
+## 參考資料
+
+ET1100 documentation, Section I — Technology, Version 1.9, Chapter 7（既有閱讀筆記所列來源）。
+
+[返回 EtherCAT 筆記索引](/notes/ethercat) · [工程專案](/projects/mdsbu-project)

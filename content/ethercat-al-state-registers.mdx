@@ -1,0 +1,41 @@
+---
+title: "AL State Machine 與 AL Registers"
+publishedAt: "2026-12-08"
+summary: "區分狀態要求、實際狀態與錯誤原因。"
+---
+
+> 根據既有 EtherCAT 閱讀筆記整理。僅收錄通用協定知識與教學示例，非企業工具規格。
+
+## 核心 Register
+
+| Register | 名稱 | 意義 |
+| --- | --- | --- |
+| 0x0120–0x0121 | AL Control | 要求狀態轉換 |
+| 0x0130–0x0131 | AL Status | 回報目前狀態 |
+| 0x0134–0x0135 | AL Status Code | 回報相關錯誤原因 |
+
+AL Control 表示要求，不代表轉換已經完成。需要另外觀察 AL Status，必要時再確認 Error Indication 和 AL Status Code。
+
+## EtherCAT State Machine
+
+| 值（低四位） | 狀態 |
+| --- | --- |
+| 0x1 | INIT |
+| 0x2 | PREOP |
+| 0x3 | BOOT（選用） |
+| 0x4 | SAFEOP |
+| 0x8 | OP |
+
+正常進入 Operational 的流程為：
+
+```text
+INIT → PREOP → SAFEOP → OP
+```
+
+分析狀態時，應分別記錄要求、回報及錯誤資訊，不應僅從單次寫入 AL Control 推論裝置已進入 OP。
+
+## 參考資料
+
+ET1100 documentation, Section I — Technology, Version 1.9, §10.1（既有閱讀筆記所列來源）。
+
+[返回 EtherCAT 筆記索引](/notes/ethercat) · [工程專案](/projects/mdsbu-project)

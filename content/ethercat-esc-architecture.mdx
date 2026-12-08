@@ -1,0 +1,35 @@
+---
+title: "EtherCAT Slave Controller 基本架構"
+publishedAt: "2026-12-08"
+summary: "ESC 在 EtherCAT 網路與 Slave application 之間的功能分工。"
+---
+
+> 根據既有 EtherCAT 閱讀筆記整理。僅收錄通用協定知識與教學示例，非企業工具規格。
+
+## ESC 的定位
+
+ESC（EtherCAT Slave Controller）是 Slave 內專門處理 EtherCAT 通訊的硬體控制器。它負責接收、處理與轉送 frame，並協調網路端與本機應用端對 Register 及記憶體的存取。
+
+```text
+EtherCAT network → PHY → ESC → PDI → MCU / FPGA
+```
+
+Slave 是完整裝置，ESC 則是通訊核心，兩者不能畫上等號。ET1100 可使用 MII 或 EBUS 介面，實際 Port 配置依裝置設計而定。
+
+## 主要模組
+
+| 模組 | 職責 |
+| --- | --- |
+| Port / Auto-Forwarder | 接收、檢查與轉送 frame |
+| Loop-back | 依連線狀態決定轉送路徑 |
+| FMMU | Logical Address 與 ESC Local Address 的映射 |
+| SyncManager | 管理網路端與本機應用端之間的 Buffer 存取 |
+| PDI | ESC 與本機處理器的介面 |
+
+這些模組共同支援硬體即時資料交換；不需要由 MCU 逐一接收完整 Ethernet frame 再轉送。
+
+## 參考資料
+
+ET1100 documentation, Section I — Technology, Version 1.9, Chapter 1, Figure 1（既有閱讀筆記所列來源）。
+
+[返回 EtherCAT 筆記索引](/notes/ethercat) · [工程專案](/projects/mdsbu-project)

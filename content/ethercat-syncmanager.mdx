@@ -1,0 +1,30 @@
+---
+title: "SyncManager 與 Buffer 管理"
+publishedAt: "2026-12-08"
+summary: "理解 ECAT 與 PDI 之間的資料一致性。"
+---
+
+> 根據既有 EtherCAT 閱讀筆記整理。僅收錄通用協定知識與教學示例，非企業工具規格。
+
+## 交換資料的問題
+
+ESC Local RAM 可能同時被 EtherCAT 網路端與本機應用端存取。若一方正在更新資料，另一方可能讀到新舊混合的內容。
+
+SyncManager 以硬體管理 Buffer 的存取、狀態切換與相關事件，避免不完整的資料交換。
+
+## Channel 設定
+
+每個 SyncManager Channel 的配置包含 Physical Start Address、Length、Direction、Communication Mode 和 Activate。
+
+| 模式 | 常見用途 |
+| --- | --- |
+| Buffered Mode | 週期性 Process Data |
+| Mailbox Mode | 訊息式資料交換 |
+
+FMMU 可以先完成 Logical Address 的映射，SyncManager 再管理對應 Local RAM 的存取。這裡的資料保護指交換一致性，不等於加密。
+
+## 參考資料
+
+ET1100 documentation, Section I — Technology, Version 1.9, Chapter 8（既有閱讀筆記所列來源）。
+
+[返回 EtherCAT 筆記索引](/notes/ethercat) · [工程專案](/projects/mdsbu-project)

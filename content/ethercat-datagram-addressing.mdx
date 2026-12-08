@@ -1,0 +1,36 @@
+---
+title: "Datagram、Addressing Mode 與 Working Counter"
+publishedAt: "2026-12-08"
+summary: "理解 EtherCAT Datagram 欄位、命令及位址模式。"
+---
+
+> 根據既有 EtherCAT 閱讀筆記整理。僅收錄通用協定知識與教學示例，非企業工具規格。
+
+## Datagram 結構
+
+每個 Datagram 由 10-byte Header、Data 與 2-byte Working Counter 組成。
+
+| 欄位 | 作用 |
+| --- | --- |
+| Cmd | Command Type |
+| Idx | MainDevice 用來追蹤 Datagram 的識別碼 |
+| Address | 依命令解釋的 32-bit 位址 |
+| Len / M | Data 長度、是否還有下一個 Datagram |
+| IRQ | EtherCAT Event Request |
+| WKC | Working Counter |
+
+Idx 不是裝置位址。Address 的解讀方式取決於 Cmd，而不是單看數值。
+
+## Addressing Mode
+
+- Auto Increment Addressing：以網路順序定位裝置，常用於掃描和枚舉。
+- Configured Station Addressing：使用已配置的 Station Address 和 ESC Local Address。
+- Logical Addressing：使用 Logical Address，由 FMMU 決定實際映射。
+
+WKC 是 Datagram 執行結果的重要觀察欄位。應根據命令與預期存取行為判斷，而不是一律把它當作 Slave 數量。
+
+## 參考資料
+
+ET1100 documentation, Section I — Technology, Version 1.9, §2.2–2.5（既有閱讀筆記所列來源）。
+
+[返回 EtherCAT 筆記索引](/notes/ethercat) · [工程專案](/projects/mdsbu-project)

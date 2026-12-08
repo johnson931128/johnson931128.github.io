@@ -47,7 +47,7 @@ export default async function LearningNoteSubjectPage({
   const source = subject.source ?? "HackMD";
   const notes = sortLearningNotes(subject.notes);
   const hasGroups = notes.some((note) => note.group);
-  const groupOrder = [null, "tf2", "intermediate", "action", "Client Library", "ORB-slam3"];
+  const groupOrder = [...new Set(notes.map(note => note.group ?? null))];
   const noteGroups = hasGroups
     ? groupOrder
         .map((group) => ({
@@ -63,9 +63,9 @@ export default async function LearningNoteSubjectPage({
         <a
           key={note.slug}
           href={note.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${note.title} on ${source} (opens in a new tab)`}
+          target={note.url.startsWith("/") ? undefined : "_blank"}
+          rel={note.url.startsWith("/") ? undefined : "noopener noreferrer"}
+          aria-label={`Open ${note.title} on ${source}${note.url.startsWith("/") ? "" : " (opens in a new tab)"}`}
           className="group flex items-start gap-3 rounded-lg px-3 py-4 transition-colors hover:bg-accent sm:px-5 focus-visible:relative focus-visible:z-10 focus-visible:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:items-center sm:gap-6"
         >
           <span className="mt-0.5 w-8 shrink-0 font-mono text-sm font-medium tabular-nums text-muted-foreground sm:mt-0">
