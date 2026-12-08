@@ -13,6 +13,7 @@ export type Project = {
   links: readonly PortfolioLink[];
   image?: { src: string; alt: string };
   video?: string;
+  highlight?: { outcome: string; evidence: string };
   /** Populate when an independently authored case study is available. */
   caseStudyHref?: string;
 };
@@ -50,6 +51,17 @@ const projectGroups = [
   { id: "coursework", label: "Course Projects", titles: ["作業系統樂觀同步機制", "Verilog FPGA Game", "Java Maze Game"] },
 ] as const;
 
+const projectHighlights: Partial<Record<string, NonNullable<Project["highlight"]>>> = {
+  "AMR Software Stack": {
+    outcome: "Deployed a ROS 2 navigation stack on a physical mobile robot.",
+    evidence: "Integrated LiDAR, Nav2, and ESP32/micro-ROS. Verified the robot’s scan, odometry, velocity commands, and TF data flows.",
+  },
+  WUWAOS: {
+    outcome: "Built a RISC-V operating system that boots in QEMU.",
+    evidence: "Implemented round-robin scheduling, Sv39 virtual memory, and the WUFS filesystem. The documentation maps each subsystem to its implementation.",
+  },
+};
+
 function getProject(title: string): Project {
   const source = DATA.projects.find((project) => project.title === title && !project.private);
   if (!source) throw new Error(`Missing public portfolio project: ${title}`);
@@ -62,6 +74,7 @@ function getProject(title: string): Project {
     links: source.links.map((link) => ({ label: link.type, href: link.href })),
     image: source.image ? { src: source.image, alt: `${source.title} project overview` } : undefined,
     video: source.video || undefined,
+    highlight: projectHighlights[title],
   };
 }
 

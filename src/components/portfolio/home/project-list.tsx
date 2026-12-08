@@ -12,7 +12,7 @@ function ProjectPreview({ project }: { project: Project }) {
   return <div className={styles.projectCover} aria-hidden="true"><strong>{project.title}</strong><span>{project.subtitle}</span></div>;
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, category }: { project: Project; category?: string }) {
   const primaryLink = project.caseStudyHref ?? project.links[0]?.href;
   const links = [...(project.caseStudyHref ? [{ label: "Case study", href: project.caseStudyHref }] : []), ...project.links, ...(project.video ? [{ label: "Video", href: project.video }] : [])];
   return <ProjectHoverCard id={`project-${project.id}`}>
@@ -22,8 +22,15 @@ function ProjectCard({ project }: { project: Project }) {
       <a className={styles.preview} href={primaryLink} aria-label={`Explore ${project.title}`}><ProjectPreview project={project} /></a>
     ) : <div className={styles.preview}><ProjectPreview project={project} /></div>}
     <div className={styles.projectCopy}>
+      {category && <p className={styles.projectCategory}>{category}</p>}
       <h4>{project.title}</h4>
       <p className={styles.projectSubtitle}>{project.subtitle}</p>
+      {project.highlight && (
+        <>
+          <p className={styles.projectOutcome}>{project.highlight.outcome}</p>
+          <p className={styles.projectEvidence}>{project.highlight.evidence}</p>
+        </>
+      )}
       <ResourceLinks links={links} label={`${project.title} resources`} />
       <details className={styles.projectDetails}>
         <summary aria-label={`Details for ${project.title}`}>Details <ChevronDown size={16} aria-hidden /></summary>
@@ -41,9 +48,28 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 export default function ProjectList({ groups }: { groups: readonly ProjectGroup[] }) {
+  const highlights = groups.flatMap(({ id, label, projects }) =>
+    projects.filter((project) => project.highlight).map((project) => ({ id, label, project })));
+  const remaining = groups.map((group) => ({
+    ...group,
+    projects: group.projects.filter((project) => !project.highlight),
+  })).filter(({ projects }) => projects.length > 0);
+
   return (
     <div className={styles.projectGroups}>
-      {groups.map(({ id, label, projects }) => (
+      {highlights.length > 0 && (
+        <section aria-labelledby="project-highlights-heading">
+          <h3 id="project-highlights-heading" className={styles.projectGroupHeading}>Project Highlights</h3>
+          <div className={styles.featuredProjects}>
+            {highlights.map(({ id, label, project }) => (
+              <div key={project.id} id={remaining.some((group) => group.id === id) ? undefined : `projects-${id}`}>
+                <ProjectCard project={project} category={label} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      {remaining.map(({ id, label, projects }) => (
         <section key={id} id={`projects-${id}`} aria-labelledby={`projects-${id}-heading`}>
           <h3 className={styles.projectGroupHeading} id={`projects-${id}-heading`}>{label}</h3>
           <div className={styles.projectList}>
