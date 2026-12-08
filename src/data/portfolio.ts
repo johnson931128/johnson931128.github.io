@@ -22,6 +22,7 @@ export type ProjectGroup = { id: string; label: string; projects: readonly Proje
 
 export type Experience = {
   id: string;
+  kind: "work" | "education";
   organization: string;
   role: string;
   description: string;
@@ -87,6 +88,7 @@ export const portfolioProjectGroups: readonly ProjectGroup[] = projectGroups.map
 export const portfolioExperiences: readonly Experience[] = [
   {
     id: "ncku-education",
+    kind: "education",
     organization: "National Cheng Kung University",
     role: "B.Eng. in Engineering Science",
     description: "Undergraduate studies in the Department of Engineering Science.",
@@ -97,6 +99,7 @@ export const portfolioExperiences: readonly Experience[] = [
   },
   ...DATA.work.map((work) => ({
     id: work.company.toLowerCase().replaceAll(" ", "-"),
+    kind: "work" as const,
     organization: work.company,
     role: work.title,
     description: work.description,
@@ -107,6 +110,7 @@ export const portfolioExperiences: readonly Experience[] = [
   })),
   {
     id: "ncku-graduate-education",
+    kind: "education",
     organization: "National Cheng Kung University",
     role: "Master’s Program in Engineering Science",
     description: "Computer Science and Applications Track (資訊工程與應用組)",

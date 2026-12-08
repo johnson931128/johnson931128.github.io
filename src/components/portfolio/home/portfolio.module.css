@@ -88,7 +88,7 @@
 .projectCover strong { font-size: 1.5rem; }
 .projectCover span { font-size: .8rem; }
 .projectCopy { min-width: 0; padding: var(--space-4) clamp(1rem, 2vw, 1.4rem); }
-.projectCopy h4, .experienceCopy h3 { font-size: 1.22rem; font-weight: 650; letter-spacing: -.035em; line-height: 1.35; }
+.projectCopy h4, .experienceCopy h4 { font-size: 1.22rem; font-weight: 650; letter-spacing: -.035em; line-height: 1.35; }
 .projectSubtitle { margin: .25rem 0 .8rem; color: var(--primary); font-size: .83rem; font-weight: 580; }
 .projectDetailsContent p, .experienceCopy > p { color: var(--muted-foreground); font-size: .92rem; line-height: 1.65; }
 .technologies, .links { display: flex; flex-wrap: wrap; gap: .35rem; }
@@ -116,6 +116,18 @@
 .projectDetails[open] summary svg { transform: rotate(180deg); }
 .projectDetailsContent { padding-top: .65rem; }
 
+.experienceGroups { display: grid; gap: var(--space-6); }
+.industryExperience .experienceRow {
+  border-inline-start: 3px solid var(--ring);
+  background: var(--secondary);
+}
+.industryExperience .experienceItem::before { background: var(--ring); }
+.educationExperience .experienceList { gap: .7rem; }
+.educationExperience .experienceRow { background: transparent; }
+.educationExperience .experienceCopy h4 { font-size: 1.05rem; }
+@media (min-width: 650px) {
+  :global(#projects-coursework) .projectRow { grid-template-columns: minmax(0, min(26%, 11rem)) minmax(0, 1fr); }
+}
 .experienceList { display: grid; gap: 1.6rem; margin-left: .4rem; padding-left: 1.45rem; border-left: 1px solid var(--border); }
 .experienceItem { position: relative; }
 .experienceItem::before { content: ""; position: absolute; left: -1.75rem; top: 1.4rem; width: .55rem; height: .55rem; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px var(--background); }
