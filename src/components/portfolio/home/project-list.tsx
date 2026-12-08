@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ChevronDown } from "lucide-react";
 import type { Project, ProjectGroup } from "@/data/portfolio";
 import ResourceLinks from "./resource-links";
 import ProjectVideo from "./project-video";
@@ -7,7 +8,7 @@ import styles from "./portfolio.module.css";
 function ProjectPreview({ project }: { project: Project }) {
   if (project.image) return <Image src={project.image.src} alt={project.image.alt} width={720} height={450} sizes="(max-width: 640px) 100vw, (max-width: 1160px) 48vw, 530px" className={styles.projectImage} />;
   // Identify projects without inventing a screenshot or downloading a video.
-  return <div className={styles.projectCover} aria-hidden="true"><span>{project.technologies.slice(0, 2).join(" / ")}</span><strong>{project.title}</strong><span>{project.subtitle}</span></div>;
+  return <div className={styles.projectCover} aria-hidden="true"><strong>{project.title}</strong><span>{project.subtitle}</span></div>;
 }
 
 function ProjectCard({ project }: { project: Project }) {
@@ -22,9 +23,18 @@ function ProjectCard({ project }: { project: Project }) {
     <div className={styles.projectCopy}>
       <h4>{project.title}</h4>
       <p className={styles.projectSubtitle}>{project.subtitle}</p>
-      <p>{project.description}</p>
-      <ul className={styles.technologies} aria-label="Technologies">{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}</ul>
       <ResourceLinks links={links} label={`${project.title} resources`} />
+      <details className={styles.projectDetails}>
+        <summary aria-label={`Details for ${project.title}`}>Details <ChevronDown size={16} aria-hidden /></summary>
+        <div className={styles.disclosureClip}>
+          <div className={styles.projectDetailsContent}>
+            <p>{project.description}</p>
+            <ul className={styles.technologies} aria-label="Technologies">
+              {project.technologies.map((tech) => <li key={tech}>{tech}</li>)}
+            </ul>
+          </div>
+        </div>
+      </details>
     </div>
   </article>;
 }
