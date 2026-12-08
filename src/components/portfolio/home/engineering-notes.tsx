@@ -2,8 +2,19 @@ import { allPosts } from "content-collections";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import SubjectDisclosure from "./subject-disclosure";
-import { LEARNING_NOTE_SUBJECTS, sortLearningNotes } from "@/data/learning-notes";
+import { LEARNING_NOTE_SUBJECTS, sortLearningNotes, type LearningNote } from "@/data/learning-notes";
 import styles from "./portfolio.module.css";
+
+function noteLabel(note: LearningNote) {
+  const chapter = /^chapter \d+ — (.+)$/i.exec(note.title);
+  if (chapter) {
+    const [title, detail] = chapter[1].split(/, | & /, 2);
+    return { title, detail: detail && chapter[1].slice(title.length).replace(/^(, | & )/, "") };
+  }
+
+  const [title, detail] = note.title.split(" — ", 2);
+  return { title, detail: detail ?? (note.group?.toLowerCase() !== title.toLowerCase() ? note.group : null) };
+}
 
 export default function EngineeringNotes() {
   const posts = [...allPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3);
@@ -13,9 +24,22 @@ export default function EngineeringNotes() {
       {LEARNING_NOTE_SUBJECTS.map((subject) => (
         <SubjectDisclosure key={subject.slug} title={subject.title}>
           <p>{subject.description}</p>
-          <ul>{sortLearningNotes(subject.notes).map((note) => (
-            <li key={note.slug}><a href={note.url}>{note.title}</a></li>
-          ))}</ul>
+          <ol className={styles.chapterList} role="list">
+            {sortLearningNotes(subject.notes).map((note, index) => {
+              const { title, detail } = noteLabel(note);
+              return (
+                <li key={note.slug}>
+                  <a href={note.url}>
+                    <span className={styles.chapterNumber}>{String(index + 1).padStart(2, "0")}</span>
+                    <span className={styles.chapterText}>
+                      <span className={styles.chapterTitle}>{title}</span>
+                      {detail && <span className={styles.chapterDetail}> — {detail}</span>}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
           <Link href={`/notes/${subject.slug}`} prefetch={false}>
             Open subject index · {subject.notes.length} notes <ArrowRight size={15} aria-hidden />
           </Link>

@@ -156,9 +156,15 @@
 }
 .chapters { padding: .8rem clamp(.8rem, 3vw, 1.5rem) 1.1rem; font-size: .89rem; }
 .chapters p { color: var(--muted-foreground); }
-.chapters ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .2rem .75rem; padding-block: .75rem; }
-.chapters li a { display: block; padding: .6rem .4rem; border-radius: .35rem; line-height: 1.45; }
-.chapters li a:hover { color: var(--primary); background: var(--muted); text-decoration: underline; }
+.chapterList { padding-block: .75rem; }
+.chapterList li + li { border-top: 1px solid var(--border); }
+.chapterList a { display: grid; grid-template-columns: 2ch minmax(0, 1fr); align-items: baseline; gap: .65rem; padding: .65rem .5rem; border-radius: .35rem; line-height: 1.45; }
+.chapterList a:hover { color: var(--primary); background: var(--accent); }
+.chapterList a:hover .chapterTitle { text-decoration: underline; }
+.chapterNumber { color: var(--ring); font-variant-numeric: tabular-nums; font-weight: 600; }
+.chapterText { overflow-wrap: anywhere; }
+.chapterTitle { font-weight: 600; }
+.chapterDetail { color: var(--muted-foreground); }
 .chapters > a { color: var(--primary); display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; padding-block: .45rem; }
 .chapters > a:hover { text-decoration: underline; }
 .commitPanel, .holdings { grid-column: 1 / -1; }
