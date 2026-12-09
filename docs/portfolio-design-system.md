@@ -14,8 +14,8 @@ The following values are original portfolio decisions, not official brand measur
 - Use the existing Geist font. Keep company marks unmodified and use contain sizing.
 - 4/8/12/16/24/32 px spacing rhythm; section spacing responsive.
 - Main name: 42–58 px. Section heading: 26–36 px. Project title: 19–23 px. Body: 15–16 px. Metadata: 12–14 px.
-- Panels: 16 px radius and a real 2 px solid border; controls: 12 px radius, visible 1.5 px borders, at least 44 px high for main actions. Use a single restrained shadow; do not simulate thickness with stacked shadows.
-- Glass and translucency: navigation/control layer; readable opaque content surfaces. Distinguish static panels from actionable cards through elevation, not saturated backgrounds.
+- Panels: 16 px radius and a real 1 px rim; controls: 12 px radius, visible 1 px borders, at least 44 px high for main actions. Use a single restrained shadow on metallic panels; do not simulate thickness with stacked shadows.
+- Hybrid materials: project, experience, and activity panels use a satin silver-blue gradient clipped to the actual border with a near-white opaque face. Notes, paper reading, contact, expertise, and the sidebar information group use a restrained translucent surface and a thin neutral rim. Blur is progressive enhancement; keep text readable and original logos untouched.
 
 ## Motion
 

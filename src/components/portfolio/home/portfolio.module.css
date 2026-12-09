@@ -972,3 +972,109 @@ button.cardLink { cursor: pointer; }
   /* The full work and study sections immediately follow the profile on phones. */
   .sidebarInformation nav, .sidebarInformation .sidebarGroup:has(.sidebarStudyLinks) { display: none; }
 }
+
+/* Hybrid material system: satin-metal rims for work, frosted glass for supporting information. */
+.portfolio {
+  --metal-edge: linear-gradient(145deg, #fafcff 0%, #c4cdd9 35%, #a8b6c7 68%, #e1e6ed 100%);
+  --metal-edge-active: linear-gradient(145deg, #f8fbff 0%, #acbed4 35%, #7e95b2 68%, #d4dfea 100%);
+  --metal-face: linear-gradient(155deg, #fff 0%, #fcfdff 100%);
+  --glass-face: rgb(255 255 255 / 70%);
+  --glass-edge: #d1dae6;
+  --glass-edge-active: #9eb2cb;
+  --control-rim: #aab9cb;
+  --material-shadow: 0 3px 10px rgb(20 38 66 / 5%);
+}
+/* A one-pixel gradient is clipped to the actual border, not a shadow or an outline. */
+.portfolio :is(.projectRow, .experienceRow, .activity > section),
+.portfolio .featuredProjects .projectRow,
+.portfolio .projectRow:global(#project-mdsbu-project),
+.portfolio .industryExperience .experienceRow,
+.portfolio .educationExperience .experienceRow,
+.portfolio .activity > .holdings {
+  border: 1px solid transparent;
+  background: var(--metal-face) padding-box, var(--metal-edge) border-box;
+  box-shadow: var(--material-shadow);
+}
+.portfolio .activity > .holdings {
+  background: linear-gradient(155deg, #f8fbff, #edf2f9) padding-box, var(--metal-edge) border-box;
+}
+/* The surrounding panel, not each individual sidebar group, carries the glass material. */
+.portfolio :is(.subject, .contact, .paperCard),
+.portfolio :global(#expertise) .expertise,
+.portfolio .sidebarInformation {
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--ui-radius);
+  background: var(--glass-face);
+  box-shadow: none;
+}
+.portfolio .sidebarInformation { padding: .85rem .8rem; gap: .85rem; }
+.portfolio .sidebarInformation .sidebarGroup:first-child { border-top: 0; padding-top: 0; }
+.portfolio .sidebarInformation .sidebarGroup + .sidebarGroup { border-top-color: rgb(150 167 188 / 24%); }
+.portfolio .subject[open] summary { background: rgb(231 238 248 / 72%); }
+@supports (backdrop-filter: blur(10px)) {
+  .portfolio :is(.subject, .contact, .paperCard),
+  .portfolio .sidebarInformation,
+  .portfolio :global(#expertise) .expertise {
+    backdrop-filter: blur(10px) saturate(110%);
+  }
+}
+.portfolio :is(.links a, .cv, .menu summary, .projectDetails summary),
+.portfolio .projectCopy .links a:not(.primary) {
+  border-width: 1px;
+  border-color: var(--control-rim);
+  background: rgb(255 255 255 / 85%);
+  box-shadow: none;
+}
+.portfolio .links .primary { background: #234d86; border-color: #234d86; color: white; }
+.portfolio .projectCopy .links .primary {
+  border-width: 1px;
+  background: #eaf1fb;
+  border-color: #9db4d1;
+  color: #234d86;
+}
+@media (hover: hover) and (pointer: fine) {
+  .portfolio :is(.projectRow, .experienceRow, .activity > section):hover,
+  .portfolio .featuredProjects .projectRow:hover,
+  .portfolio .projectRow:global(#project-mdsbu-project):hover,
+  .portfolio .activity > .holdings:hover {
+    border-color: transparent;
+    background: var(--metal-face) padding-box, var(--metal-edge-active) border-box;
+    box-shadow: var(--material-shadow);
+  }
+  .portfolio .activity > .holdings:hover {
+    background: linear-gradient(155deg, #f8fbff, #edf2f9) padding-box, var(--metal-edge-active) border-box;
+  }
+  .portfolio :is(.subject, .contact, .paperCard):hover {
+    border-color: var(--glass-edge-active);
+    box-shadow: none;
+  }
+  .portfolio :is(.links a, .cv, .menu summary, .projectDetails summary):hover,
+  .portfolio .projectCopy .links a:not(.primary):hover {
+    border-color: #7896bc;
+    background: #fff;
+    box-shadow: 0 3px 7px rgb(20 38 66 / 7%);
+  }
+  .portfolio .links .primary:hover { background: #1a4076; color: #fff; border-color: #1a4076; }
+  .portfolio .projectCopy .links .primary:hover { background: #dce8f8; color: #234d86; border-color: #7896bc; }
+}
+.portfolio .projectRow:focus-within { border-color: var(--primary); }
+@media (max-width: 649px) {
+  .portfolio .sidebarInformation { padding: .75rem; }
+}
+:global(.dark) .portfolio {
+  --metal-edge: linear-gradient(145deg, #79879a, #465364 60%, #657184);
+  --metal-edge-active: linear-gradient(145deg, #91a5bd, #566b85 60%, #8294aa);
+  --metal-face: linear-gradient(155deg, var(--card), var(--card));
+  --glass-face: rgb(37 43 53 / 88%);
+  --glass-edge: #536174;
+  --glass-edge-active: #77869a;
+  --control-rim: #77869a;
+  --material-shadow: 0 3px 10px rgb(0 0 0 / 12%);
+}
+:global(.dark) .portfolio :is(.projectRow, .experienceRow, .activity > section) { border-color: transparent; box-shadow: var(--material-shadow); }
+:global(.dark) .portfolio :is(.subject, .contact, .paperCard) { border-color: var(--glass-edge); box-shadow: none; }
+:global(.dark) .portfolio :is(.links a, .cv, .menu summary, .projectDetails summary),
+:global(.dark) .portfolio .projectCopy .links a:not(.primary) { background: var(--card); color: var(--foreground); border-color: var(--control-rim); }
+:global(.dark) .portfolio .links .primary { background: #234d86; color: #fff; }
+:global(.dark) .portfolio .projectCopy .links .primary { background: var(--muted); color: var(--foreground); }
+:global(.dark) .portfolio .subject[open] summary { background: var(--muted); }
