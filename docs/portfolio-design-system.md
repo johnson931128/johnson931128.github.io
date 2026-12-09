@@ -14,19 +14,19 @@ The following values are original portfolio decisions, not official brand measur
 - Use the existing Geist font. Keep company marks unmodified and use contain sizing.
 - 4/8/12/16/24/32 px spacing rhythm; section spacing responsive.
 - Main name: 42–58 px. Section heading: 26–36 px. Project title: 19–23 px. Body: 15–16 px. Metadata: 12–14 px.
-- Panels: 16 px radius; controls: 12 px radius, at least 44 px high for main actions.
+- Panels: 16 px radius and a real 2 px solid border; controls: 12 px radius, visible 1.5 px borders, at least 44 px high for main actions. Use a single restrained shadow; do not simulate thickness with stacked shadows.
 - Glass and translucency: navigation/control layer; readable opaque content surfaces. Distinguish static panels from actionable cards through elevation, not saturated backgrounds.
 
 ## Motion
 
 - 160 ms control feedback, 280 ms disclosure, shared ease-out curve.
-- Press: 0.97 scale. Project hover: 3 px elevation. No hover lift on passive text panels or market console. Respect reduced motion.
+- Press: 0.97 scale. Small actionable buttons lift by 3 px on hover; whole project cards remain stationary. No hover lift on passive text panels or market console. Respect reduced motion.
 - Do not obscure content during scrolling or invent animation to show off a component.
 - No new dependency, no external brand assets, no changes to project claims.
 
 ## Showcase and console
 
 - All featured project cards use a 40:60 media-to-copy column split at desktop widths. Collapse to full-width media above copy on small screens. Preserve the original image aspect ratio via contain sizing.
-- Give Case study a tonal primary button; other resources use lower-emphasis text links. Main page calls to action retain solid blue.
+- Give Case study a tonal primary button; other resources use lower-emphasis outlined buttons. Main page calls to action retain solid blue.
 - Market console retains its data and functionality, sharing control radii and comfortable action targets with the rest of the site.
 - Company logos: never redraw, crop, recolor or apply visual filters to source assets.
