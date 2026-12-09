@@ -470,3 +470,62 @@ button.cardLink { cursor: pointer; }
   }
 }
 .portfolio .projectRow:focus-within { border-color: var(--primary); }
+
+/* Subtle optical depth: the content remains the focal point. */
+.portfolio {
+  background: radial-gradient(ellipse 48rem 28rem at 12% 0%, #e6eef9 0%, transparent 100%),
+              radial-gradient(ellipse 34rem 25rem at 100% 16%, #f4ead5 0%, transparent 100%),
+              var(--background);
+}
+.portfolio .header {
+  background: rgb(255 255 255 / 78%);
+  border-bottom-color: rgb(178 196 220 / 50%);
+  box-shadow: 0 5px 24px rgb(20 38 66 / 5%);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+}
+.portfolio .monogram {
+  border-radius: .7rem;
+  background: linear-gradient(155deg, #537cad, #244c82 70%);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 55%), 0 3px 8px rgb(36 76 130 / 20%);
+}
+.portfolio :is(.projectRow, .experienceRow, .subject, .activity > section, .contact),
+.paperCard {
+  border-radius: 1rem;
+  background-image: linear-gradient(150deg, rgb(255 255 255 / 68%), rgb(255 255 255 / 0%) 65%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 95%), 0 5px 16px rgb(20 38 66 / 5%);
+}
+.portfolio .featuredProjects .projectRow {
+  background-color: #edf3fb;
+  border-color: #d4e1f2;
+}
+.portfolio :global(#expertise) .expertise {
+  background: linear-gradient(150deg, #f8faff, #eaf1fb);
+  border: 1px solid rgb(185 204 229 / 55%);
+  box-shadow: inset 0 1px 0 #fff;
+  border-radius: 1rem;
+}
+.portfolio :is(.links a, .cv, .menu summary) {
+  border-radius: 999px;
+  background-image: linear-gradient(160deg, rgb(255 255 255 / 40%), transparent 65%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 70%), 0 2px 5px rgb(20 38 66 / 4%);
+}
+.portfolio .links .primary { background-image: linear-gradient(165deg, #406a9f, #234d86 75%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%), 0 4px 12px rgb(35 77 134 / 20%); }
+.portfolio .subject summary { border-radius: 1rem; }
+.portfolio .subject[open] summary { border-radius: 1rem 1rem .55rem .55rem; }
+.portfolio .menu ul {
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .portfolio :is(.projectRow, .experienceRow, .subject, .activity > section, .contact):hover {
+    border-color: #b5c8e2;
+    box-shadow: inset 0 1px 0 #fff, 0 8px 22px rgb(20 38 66 / 9%);
+  }
+}
+:global(.dark) .portfolio { background: var(--background); }
+:global(.dark) .portfolio .header, :global(.dark) .portfolio .menu ul { background: var(--card); }
+:global(.dark) .portfolio :is(.projectRow, .experienceRow, .subject, .activity > section, .contact),
+:global(.dark) .paperCard { background-image: none; box-shadow: none; background-color: var(--card); }
+:global(.dark) .portfolio :global(#expertise) .expertise { background: var(--card); box-shadow: none; }
