@@ -711,3 +711,92 @@ button.cardLink { cursor: pointer; }
   border-color: var(--panel-rim);
   box-shadow: var(--panel-light), var(--panel-depth);
 }
+
+/* Portfolio design system — typography, rhythm, and control hierarchy.
+   Content stays opaque; glass belongs to navigation and active controls. */
+.portfolio {
+  --ui-radius: 16px;
+  --ui-control-radius: 12px;
+  --ui-fast: 160ms;
+  --ui-normal: 280ms;
+  --ui-ease: cubic-bezier(.2,.75,.25,1);
+  --ui-quiet: #f2f5f9;
+  --ui-pressed: #e3eaf4;
+  --ui-line: #d9e0ea;
+  --ui-surface: #fff;
+  --ui-ink: #17283f;
+  --ui-muted: #4c5c73;
+  --section-gap: clamp(3.25rem, 6.3vw, 5.5rem);
+  --panel-depth: 0 2px 0 #e0e5eb, 0 5px 12px rgb(20 38 66 / 6%), 0 20px 36px -18px rgb(20 38 66 / 18%);
+  background: radial-gradient(ellipse 50rem 28rem at 12% 0%, #eef3fa, transparent), #fcfaf7;
+}
+.portfolio .header { background: rgb(255 255 255 / 84%); }
+.portfolio .main { gap: clamp(2rem, 4.5vw, 4.5rem); }
+.portfolio .identity h1 { font-size: clamp(2.65rem, 4vw, 3.65rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.06; }
+.portfolio .identity h1 span { font-size: 1.12rem; letter-spacing: .05em; }
+.portfolio .tagline { font-size: clamp(1.05rem, 1.5vw, 1.25rem); font-weight: 580; line-height: 1.45; }
+.portfolio .biography { font-size: 1rem; line-height: 1.75; }
+.portfolio .sectionHeading { margin-bottom: 1.4rem; align-items: baseline; }
+.portfolio .sectionHeading h2 { font-size: clamp(1.65rem, 2.35vw, 2.25rem); font-weight: 650; letter-spacing: -.045em; line-height: 1.15; }
+.portfolio .sectionHeading > a { font-size: .875rem; }
+.portfolio .projectGroupHeading { border: 0; padding: 0; color: var(--ui-muted); font-size: .875rem; font-weight: 600; letter-spacing: .01em; margin-bottom: .85rem; }
+.portfolio :is(.projectCopy, .experienceCopy) h4 { font-size: clamp(1.2rem, 1.7vw, 1.45rem); letter-spacing: -.03em; line-height: 1.3; font-weight: 650; }
+.portfolio .projectSubtitle { font-size: .875rem; line-height: 1.5; font-weight: 500; color: var(--ui-muted); }
+.portfolio .projectOutcome { font-size: .98rem; line-height: 1.55; font-weight: 600; }
+.portfolio .projectEvidence, .portfolio .projectDetailsContent p { font-size: .92rem; line-height: 1.65; }
+.portfolio .projectCategory { font-size: .75rem; font-weight: 600; }
+.portfolio .technologies { gap: .4rem; }
+.portfolio .technologies li { padding: .2rem .55rem; font-size: .75rem; border-radius: .4rem; background: var(--ui-quiet); }
+.portfolio .links { gap: .5rem; }
+.portfolio :is(.links a, .cv, .menu summary) {
+  min-height: 2.75rem;
+  padding: .55rem .9rem;
+  font-size: .875rem;
+  line-height: 1.3;
+  font-weight: 600;
+  border-radius: var(--ui-control-radius);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 75%);
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  border-color: var(--ui-line);
+}
+.portfolio .links .primary {
+  color: white; background: #234d86; border-color: #234d86;
+  box-shadow: 0 2px 4px rgb(35 77 134 / 12%), inset 0 1px 0 rgb(255 255 255 / 18%);
+}
+.portfolio .nav li a { border-radius: .65rem; font-weight: 550; }
+.portfolio .nav li a[aria-current] { background: var(--ui-quiet); color: var(--primary); }
+.portfolio .desktopNav a::after { display: none; }
+.portfolio .projectDetails summary { border-radius: .65rem; min-height: 2.75rem; padding-inline: .7rem; }
+.portfolio .projectDetails[open] summary, .portfolio .subject[open] summary { background: var(--ui-quiet); }
+.portfolio :is(.projectRow, .experienceRow, .subject, .activity > section, .contact) { border-radius: var(--ui-radius); }
+.portfolio .featuredProjects .projectRow { background: var(--ui-surface); }
+.portfolio .industryExperience .experienceRow { background: var(--ui-surface); }
+.portfolio .projectRow:global(#project-mdsbu-project) { background: var(--ui-surface); }
+.portfolio .projectRow .projectCover { background: var(--ui-quiet); }
+.portfolio .subject { background: var(--ui-surface); }
+.portfolio :global(#expertise) .expertise { background: var(--ui-quiet); border-color: var(--ui-line); }
+.portfolio :is(.expertise article, .sectionIntro) { line-height: 1.65; }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio :is(.links a, .cv, .menu summary, .nav li a, .projectDetails summary, .subject summary):hover { background: var(--ui-quiet); color: var(--primary); }
+  .portfolio .links .primary:hover { background: #1a4076; color: white; }
+  .portfolio :is(.links a, .cv, .menu summary):hover { translate: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 70%); }
+  .portfolio .links .primary:hover { box-shadow: 0 4px 10px rgb(35 77 134 / 15%); }
+}
+.portfolio :is(.links a, .cv, .menu summary, .nav li a):active { background: var(--ui-pressed); color: var(--primary); }
+.portfolio .links .primary:active { background: #173964; color: white; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio { --motion-ui: var(--ui-fast) var(--ui-ease); --motion-disclosure: var(--ui-normal) var(--ui-ease); }
+  .portfolio :is(.links a, .cv, .menu summary):active { scale: .97; translate: none; }
+  .portfolio :is(.projectRow, .experienceRow, .subject, .activity > section, .contact) { --hover-lift: 3px; }
+  .portfolio :is(.experienceRow, .subject, .activity > section, .contact):hover { translate: none; }
+  .portfolio .projectRow:hover { translate: 0 -3px; }
+}
+:global(.dark) .portfolio { --ui-surface: var(--card); --ui-quiet: var(--muted); --ui-pressed: var(--accent); --ui-ink: var(--foreground); --ui-muted: var(--muted-foreground); --ui-line: var(--border); background: var(--background); }
+:global(.dark) .portfolio .header { background: var(--card); }
+@media (max-width: 649px) {
+  .portfolio .sectionHeading h2 { font-size: 1.65rem; }
+  .portfolio .sectionHeading { align-items: center; }
+  .portfolio .identity h1 { font-size: 2.6rem; }
+  .portfolio .biography { font-size: .95rem; }
+}
