@@ -22,7 +22,9 @@ export default async function ProjectPage({ params }: Props) {
       <p className="text-sm font-semibold text-primary">Engineering case study / {study.role}</p>
       {study.id === "mdsbu-project" && (
         <div className="inline-flex items-center gap-3 rounded-lg border border-border bg-white px-3 py-2">
-          <Image src="/brands/delta-electronics.png" alt="Delta Electronics" width={56} height={40} className="h-10 w-14 object-contain" />
+          <div className="relative h-12 w-24 shrink-0">
+            <Image src="/brands/delta-electronics.png" alt="Delta Electronics" fill sizes="96px" className="object-contain" />
+          </div>
           <span className="text-sm font-semibold text-[#234d86]">Delta Electronics</span>
         </div>
       )}
