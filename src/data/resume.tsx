@@ -85,7 +85,7 @@ export const DATA = {
       title: "Software Engineering Intern",
       logoUrl: "/brands/delta-electronics.png",
       start: "Jul 2026",
-      end: "Present",
+      end: "Jun 2027 (expected)",
       description:
         "Developing industrial communication analysis software in C#/.NET. Work includes extracting and normalizing captured EtherCAT datagrams, reconstructing device states and protocol behavior, and organizing diagnostic results into timelines and reports. Focus areas include modular interfaces, traceable data processing, and verification.",
       links: [
