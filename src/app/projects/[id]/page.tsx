@@ -20,6 +20,12 @@ export default async function ProjectPage({ params }: Props) {
     <nav aria-label="Breadcrumb"><BackLink href="/#work">Selected Projects</BackLink></nav>
     <header className="space-y-4">
       <p className="text-sm font-semibold text-primary">Engineering case study / {study.role}</p>
+      {study.id === "mdsbu-project" && (
+        <div className="inline-flex items-center gap-3 rounded-lg border border-border bg-white px-3 py-2">
+          <Image src="/brands/delta-electronics.png" alt="Delta Electronics" width={56} height={40} className="h-10 w-14 object-contain" />
+          <span className="text-sm font-semibold text-[#234d86]">Delta Electronics</span>
+        </div>
+      )}
       <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{study.title}</h1>
       <p className="text-xl text-muted-foreground">{study.subtitle}</p>
       <p className="text-sm font-medium">{study.status}</p>
