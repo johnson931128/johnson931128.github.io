@@ -800,3 +800,69 @@ button.cardLink { cursor: pointer; }
   .portfolio .identity h1 { font-size: 2.6rem; }
   .portfolio .biography { font-size: .95rem; }
 }
+
+/* Showcase: equal visual weight for featured work, readable horizontal cards. */
+.portfolio .featuredProjects { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+.portfolio .projectList { gap: 1.15rem; }
+.portfolio .featuredProjects > div { grid-column: auto; }
+.portfolio .projectRow { align-items: start; }
+.portfolio .featuredProjects .projectRow,
+.portfolio .featuredProjects > div:first-child .projectRow {
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  grid-template-rows: auto;
+}
+.portfolio .featuredProjects .preview,
+.portfolio .featuredProjects > div:first-child .preview {
+  align-self: start;
+  margin: 1rem 0 1rem 1rem;
+  width: auto;
+  border: 1px solid var(--ui-line);
+  border-radius: 12px;
+  background: var(--ui-quiet);
+}
+.portfolio .projectCopy { padding: clamp(1rem, 2vw, 1.5rem); }
+.portfolio .projectCategory { margin-bottom: .35rem; }
+.portfolio .projectEvidence { margin: .5rem 0 .9rem; }
+.portfolio .featuredProjects .projectCopy .links { margin-top: .35rem; }
+.portfolio .projectCopy .links { gap: .4rem .5rem; align-items: center; }
+.portfolio .projectCopy .links a:not(.primary) {
+  min-height: 2.75rem;
+  padding-inline: .6rem;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--primary);
+}
+.portfolio .projectCopy .links .primary {
+  color: #234d86; background: #eaf1fb; border-color: #d2e0f3;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 82%);
+}
+.portfolio .projectCopy .projectDetails { margin-top: .45rem; }
+.portfolio .projectCopy .projectDetails summary { font-size: .84rem; }
+.portfolio .deltaCover { background: #f5f7fa; }
+.portfolio .deltaLogoPlate { position: absolute; inset: 19% 16%; width: auto; height: auto; min-height: 0; }
+.portfolio .deltaCoverLogo { object-fit: contain; filter: none; transform: none; }
+.portfolio .paperCard { background: var(--card); }
+.portfolio .consoleSwitch, .portfolio .consoleRange { border-radius: var(--ui-control-radius); }
+.portfolio .consoleSwitch button, .portfolio .consoleUtility { min-height: 2.75rem; border-radius: 9px; }
+.portfolio .consoleRange button { min-height: 2rem; border-radius: 8px; }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio .projectCopy .links .primary:hover { color: #234d86; background: #dce8f8; }
+  .portfolio .projectCopy .links a:not(.primary):hover { background: var(--ui-quiet); color: var(--primary); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio .preview:hover .projectImage { scale: 1.015; }
+}
+@media (max-width: 649px) {
+  .portfolio .featuredProjects .projectRow,
+  .portfolio .featuredProjects > div:first-child .projectRow { grid-template-columns: minmax(0,1fr); }
+  .portfolio .featuredProjects .preview,
+  .portfolio .featuredProjects > div:first-child .preview,
+  .portfolio .projectRow .preview {
+    width: auto;
+    margin: .8rem .8rem 0;
+    border-radius: 12px;
+  }
+  .portfolio .projectCopy { padding: 1rem; }
+}
+:global(.dark) .portfolio .projectCopy .links .primary { color: var(--foreground); background: var(--muted); border-color: var(--border); }

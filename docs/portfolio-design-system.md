@@ -23,3 +23,10 @@ The following values are original portfolio decisions, not official brand measur
 - Press: 0.97 scale. Project hover: 3 px elevation. No hover lift on passive text panels or market console. Respect reduced motion.
 - Do not obscure content during scrolling or invent animation to show off a component.
 - No new dependency, no external brand assets, no changes to project claims.
+
+## Showcase and console
+
+- All featured project cards use a 40:60 media-to-copy column split at desktop widths. Collapse to full-width media above copy on small screens. Preserve the original image aspect ratio via contain sizing.
+- Give Case study a tonal primary button; other resources use lower-emphasis text links. Main page calls to action retain solid blue.
+- Market console retains its data and functionality, sharing control radii and comfortable action targets with the rest of the site.
+- Company logos: never redraw, crop, recolor or apply visual filters to source assets.
