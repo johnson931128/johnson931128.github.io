@@ -924,3 +924,51 @@ button.cardLink { cursor: pointer; }
 :global(.dark) .portfolio { --panel-rim: #536174; --control-rim: #77869a; }
 :global(.dark) .portfolio :is(.projectRow, .experienceRow, .subject, .activity > section, .contact) { border-color: var(--panel-rim); box-shadow: 0 3px 9px rgb(0 0 0 / 15%); }
 :global(.dark) .portfolio .projectCopy .links .primary { background: var(--muted); color: var(--foreground); border-color: var(--control-rim); }
+
+/* Persistent profile rail: useful context and shortcuts, without decorative filler. */
+.portfolio .main { grid-template-columns: minmax(15.5rem, .86fr) minmax(0, 2fr); }
+.portfolio .about { min-width: 0; }
+.portfolio .about .identity h1 { font-size: clamp(2.3rem, 3.2vw, 3.15rem); }
+.portfolio .about .identity h1 span { margin-top: .35rem; }
+.portfolio .about .tagline { margin: 1rem 0 .7rem; font-size: 1.04rem; max-width: none; }
+.portfolio .about .biography { font-size: .88rem; line-height: 1.65; gap: .45rem; }
+.portfolio .about .introActions { margin-top: .9rem; }
+.portfolio .about .introActions a { font-size: .8rem; padding-inline: .65rem; }
+.sidebarInformation { display: grid; gap: .9rem; margin-top: 1.25rem; }
+.sidebarGroup { min-width: 0; padding-top: .8rem; border-top: 1px solid var(--ui-line); }
+.sidebarGroup h2 { font-size: .75rem; letter-spacing: .045em; font-weight: 650; color: var(--ui-muted); margin-bottom: .5rem; }
+.sidebarFacts { display: grid; gap: .58rem; }
+.sidebarFacts li { display: grid; grid-template-columns: 1.35rem minmax(0,1fr); align-items: start; gap: .45rem; }
+.sidebarFacts li > svg { color: var(--primary); width: 17px; height: 17px; margin-top: .1rem; }
+.sidebarEmployerMark { position: relative; width: 1.35rem; height: 1.15rem; align-self: start; }
+.sidebarFacts strong, .sidebarIndex strong { display: block; font-weight: 600; font-size: .83rem; line-height: 1.4; }
+.sidebarFacts li div > span, .sidebarIndex small { display: block; font-size: .75rem; line-height: 1.45; color: var(--ui-muted); overflow-wrap: anywhere; }
+.sidebarIndex { display: grid; gap: .2rem; }
+.sidebarIndex a { display: flex; align-items: center; justify-content: space-between; gap: .45rem; min-height: 2.65rem; padding: .3rem .45rem; border-radius: 8px; margin-inline: -.45rem; }
+.sidebarIndex a svg { flex: none; color: var(--primary); }
+.sidebarFocus { font-size: .8rem; color: var(--ui-muted); line-height: 1.55; }
+.sidebarStudyLinks { display: grid; gap: .2rem; margin-top: .45rem; }
+.sidebarStudyLinks a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; color: var(--primary); font-size: .8rem; font-weight: 550; min-height: 2rem; border-radius: 6px; padding: .2rem .45rem; margin-inline: -.45rem; }
+.sidebarInformation .links { gap: .35rem; }
+.portfolio .sidebarInformation .links a { font-size: .76rem; padding: .35rem .55rem; min-height: 2.4rem; border-radius: 9px; }
+@media (hover: hover) and (pointer: fine) {
+  .sidebarIndex a:hover, .sidebarStudyLinks a:hover { background: var(--ui-quiet); color: var(--primary); }
+}
+@media (min-width: 1024px) {
+  .portfolio .about { position: sticky; top: 5rem; max-height: calc(100dvh - 6rem); overflow-y: auto; overflow-x: clip; scrollbar-width: thin; scrollbar-color: #c8d3e1 transparent; padding: .25rem .8rem .85rem .25rem; margin: -.25rem -.8rem -.25rem -.25rem; overscroll-behavior-y: auto; }
+}
+@media (min-width: 1024px) and (min-height: 1050px) {
+  .portfolio .about .biography { font-size: .95rem; }
+  .sidebarInformation { gap: 1.2rem; margin-top: 1.6rem; }
+  .sidebarGroup { padding-top: 1rem; }
+}
+@media (max-width: 1023px) {
+  .portfolio .about { display: block; }
+  .sidebarInformation { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 1.5rem; }
+}
+@media (max-width: 649px) {
+  .portfolio .about .identity h1 { font-size: 2.5rem; }
+  .sidebarInformation { grid-template-columns: minmax(0,1fr); gap: .7rem; }
+  /* The full work and study sections immediately follow the profile on phones. */
+  .sidebarInformation nav, .sidebarInformation .sidebarGroup:has(.sidebarStudyLinks) { display: none; }
+}

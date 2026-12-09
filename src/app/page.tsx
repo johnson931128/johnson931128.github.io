@@ -44,11 +44,38 @@ export default function Page() {
             <li><a href="#work" className={styles.primary}>View Projects <ArrowRight size={15} aria-hidden /></a></li>
             {cv && <li><a href={cv.href} download><Download size={15} aria-hidden />Download CV</a></li>}
           </ul>
-          <ul className={styles.facts}>
-            <li><GraduationCap aria-hidden />{DATA.educationLine}</li>
-            <li><MapPin aria-hidden />{DATA.location}</li>
-          </ul>
-          <ResourceLinks links={portfolioContactLinks} label="Contact and profiles" />
+          <div className={styles.sidebarInformation}>
+            <div className={styles.sidebarGroup}>
+              <h2>At a glance</h2>
+              <ul className={styles.sidebarFacts}>
+                <li><GraduationCap aria-hidden /><div><strong>NCKU · Engineering Science</strong><span>B.Eng. senior · expected Jun 2027</span></div></li>
+                <li><GraduationCap aria-hidden /><div><strong>NCKU · Incoming graduate student</strong><span>Computer Science &amp; Applications</span></div></li>
+                <li><span className={styles.sidebarEmployerMark} aria-hidden><Image src="/brands/delta-electronics.png" alt="" fill sizes="24px" className="object-contain" /></span><div><strong>Delta Electronics</strong><span>Software Engineering Intern</span></div></li>
+                <li><MapPin aria-hidden /><div><strong>{DATA.location}</strong></div></li>
+              </ul>
+            </div>
+            <nav className={styles.sidebarGroup} aria-label="Featured engineering projects">
+              <h2>Selected work</h2>
+              <ul className={styles.sidebarIndex}>
+                {portfolioProjectGroups.flatMap(group => group.projects).filter(project => project.highlight || project.id === "wuwacp").map(project => (
+                  <li key={project.id}><a href={`#project-${project.id}`}><span><strong>{project.title}</strong><small>{project.subtitle}</small></span><ArrowRight size={15} aria-hidden /></a></li>
+                ))}
+              </ul>
+            </nav>
+            <div className={styles.sidebarGroup}>
+              <h2>Study &amp; research interests</h2>
+              <p className={styles.sidebarFocus}>Operating systems, RISC-V architecture, distributed systems, and embedded software.</p>
+              <div className={styles.sidebarStudyLinks}>
+                <a href="#learning-notes">Engineering Notes <ArrowRight size={14} aria-hidden /></a>
+                <a href="#paper-reading">Paper Reading <ArrowRight size={14} aria-hidden /></a>
+                <a href="#lab">Engineering Lab <ArrowRight size={14} aria-hidden /></a>
+              </div>
+            </div>
+            <div className={styles.sidebarGroup}>
+              <h2>Connect</h2>
+              <ResourceLinks links={portfolioContactLinks} label="Contact and profiles" />
+            </div>
+          </div>
         </section>
         <div id="main-content" tabIndex={-1} className={styles.content}>
           <Section id="expertise" title="Technical Expertise"><Expertise /></Section>
