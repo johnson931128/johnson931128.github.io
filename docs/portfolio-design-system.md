@@ -37,3 +37,9 @@ The following values are original portfolio decisions, not official brand measur
 - Use GlassLayer on the homepage main calls to action, CV and primary resource links. Native links retain their navigation semantics. Secondary actions retain the original outlined CSS controls. No UI SDK dependency.
 - Market and chart-range selectors use GlassLens and keyboard-operable native radio-role buttons, with a CSS selection highlight at rest or when WebGL2 is unavailable. Financial data and calculations are unchanged.
 - Leave content cards opaque or subtly translucent for reading; no full-page refraction. Keep upstream rendering code unchanged. Respect reduced motion and test fallback styling.
+
+### Performance and tint refinement
+
+- Featured case-study buttons and the primary View Projects action use the tinted WebGL material with restrained lighting and no cursor-following light. Unlike clear material, tinted glass does not reconstruct the DOM backdrop or attach its scroll listener. Other resource links and CV links use CSS with the existing native interactions.
+- Market selectors retain the upstream GlassLens for genuine travelling refraction. Large panels retain translucent fills but no expensive backdrop filter; sticky navigation uses a near-opaque fill.
+- Preserve the upstream renderer unchanged. Actual performance must be measured in a browser, not inferred solely from the reduced rendering workload.

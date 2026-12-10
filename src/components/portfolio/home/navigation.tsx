@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, FileText } from "lucide-react";
 import type { PortfolioLink, PortfolioSection, PortfolioSectionId } from "@/data/portfolio";
-import { GlassLayer } from "@/components/liquid-glass/glass-layer";
 import styles from "./portfolio.module.css";
 
 type Props = { name: string; sections: readonly PortfolioSection[]; cv?: PortfolioLink };
@@ -78,7 +77,7 @@ export default function Navigation({ name, sections, cv }: Props) {
             <summary>Menu <ChevronDown size={15} aria-hidden /></summary>
             <ul>{links}</ul>
           </details>
-          {cv && <a href={cv.href} data-glass-host="" className={styles.cv}><GlassLayer material="clear" tint={0.3} pull={false} /><FileText size={15} aria-hidden />CV</a>}
+          {cv && <a href={cv.href} className={styles.cv}><FileText size={15} aria-hidden />CV</a>}
         </nav>
       </div>
     </header>

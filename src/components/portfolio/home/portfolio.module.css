@@ -1123,3 +1123,34 @@ button.cardLink { cursor: pointer; }
 :global(.dark) .portfolio .glassSegmentHighlight { background: #f5f8fd; }
 :global(.dark) .portfolio .glassSegments button[aria-checked="true"] { color: #234d86; }
 :global(.dark) .portfolio .glassSegments:global([data-glass-traveling]) button[aria-checked="true"] { color: #dae4ef; }
+
+/* Performance pass: tinted optical surfaces have no DOM snapshot or scroll listener.
+   Keep four WebGL buttons, not a canvas on every project and sticky CV action. */
+.portfolio .projectCopy .links .primary:global([data-glass-host]) {
+  background-color: #e7effb;
+  border-color: #aebfd6;
+  color: #234d86;
+}
+.portfolio .projectCopy .links .primary:global([data-glass-host][data-glass-ready]):not(:global([data-glass-tone])) {
+  color: #234d86;
+}
+@media (hover: hover) and (pointer: fine) {
+  .portfolio .projectCopy .links .primary:global([data-glass-host]):hover {
+    background-color: #dce9f9;
+    color: #234d86;
+  }
+}
+:global(.dark) .portfolio .projectCopy .links .primary:global([data-glass-host]) { background-color: #334866; color: #eef5ff; }
+:global(.dark) .portfolio .projectCopy .links .primary:global([data-glass-host][data-glass-ready]):not(:global([data-glass-tone])) { color: #eef5ff; }
+/* Translucency on quiet, near-white panels does not require GPU backdrop blur. */
+.portfolio :is(.subject, .contact, .paperCard, .sidebarInformation),
+.portfolio :global(#expertise) .expertise {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.portfolio .header {
+  background: rgb(251 252 254 / 96%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:global(.dark) .portfolio .header { background: var(--card); }

@@ -38,7 +38,7 @@ function ProjectCard({ project, category }: { project: Project; category?: strin
           <p className={styles.projectEvidence}>{project.highlight.evidence}</p>
         </>
       )}
-      <ResourceLinks links={links} label={`${project.title} resources`} primary={project.caseStudyHref ? "Case study" : links[0]?.label} />
+      <ResourceLinks links={links} label={`${project.title} resources`} primary={project.caseStudyHref ? "Case study" : links[0]?.label} glass={!!project.highlight} />
       <details className={styles.projectDetails} name={category ? "featured-project-details" : undefined}>
         <summary aria-label={`Details for ${project.title}`}>Details <ChevronDown size={16} aria-hidden /></summary>
         <div className={styles.disclosureClip}>
