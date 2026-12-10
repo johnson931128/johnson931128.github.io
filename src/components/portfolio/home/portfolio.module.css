@@ -1098,3 +1098,28 @@ button.cardLink { cursor: pointer; }
 .portfolio .links .primary:global([data-glass-host][data-glass-ready]):not(:global([data-glass-tone])) { color: #fff; }
 .portfolio :is(.links a, .cv):global([data-glass-host][data-glass-ready])::after { content: none; }
 .portfolio .projectCopy .links { gap: .65rem .65rem; }
+
+/* Native, keyboard-operable segmented controls with the upstream travelling lens. */
+.portfolio .glassSegments {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center;
+  gap: 4px; padding: 4px; border-radius: 999px; background: #dce5f1;
+  max-width: 100%; overflow: visible; flex-wrap: nowrap;
+}
+.portfolio .glassSegments button {
+  position: relative; display: inline-flex; justify-content: center; align-items: center;
+  padding: .48rem .8rem; min-height: 2.25rem; border-radius: 999px;
+  font-size: .8rem; font-weight: 600; color: #4c5c73;
+  white-space: nowrap; cursor: pointer; isolation: auto; background: transparent; border: 0;
+}
+.portfolio .glassSegmentsCompact { margin: .55rem 0; }
+.portfolio .glassSegmentsCompact button { padding-inline: .6rem; min-height: 1.9rem; font-size: .72rem; }
+.portfolio .glassSegmentHighlight { position: absolute; inset: 0; border-radius: inherit; background: #fff; }
+.portfolio .glassSegmentLabel { position: relative; z-index: 20; }
+.portfolio .glassSegments button[aria-checked="true"] { color: #234d86; }
+.portfolio .glassSegments:global([data-glass-moving]) .glassSegmentHighlight { opacity: 0; }
+.portfolio .glassSegments:global([data-glass-traveling]) button[aria-checked="true"] { color: #4c5c73; }
+:global(.dark) .portfolio .glassSegments { background: #344053; }
+:global(.dark) .portfolio .glassSegments button { color: #dae4ef; }
+:global(.dark) .portfolio .glassSegmentHighlight { background: #f5f8fd; }
+:global(.dark) .portfolio .glassSegments button[aria-checked="true"] { color: #234d86; }
+:global(.dark) .portfolio .glassSegments:global([data-glass-traveling]) button[aria-checked="true"] { color: #dae4ef; }
