@@ -43,3 +43,7 @@ The following values are original portfolio decisions, not official brand measur
 - Featured case-study buttons and the primary View Projects action use the tinted WebGL material with restrained lighting and no cursor-following light. Unlike clear material, tinted glass does not reconstruct the DOM backdrop or attach its scroll listener. Other resource links and CV links use CSS with the existing native interactions.
 - Market selectors retain the upstream GlassLens for genuine travelling refraction. Large panels retain translucent fills but no expensive backdrop filter; sticky navigation uses a near-opaque fill.
 - Preserve the upstream renderer unchanged. Actual performance must be measured in a browser, not inferred solely from the reduced rendering workload.
+
+### Unified on-demand actions
+
+All resource links, CV and homepage actions, project Details, mobile Menu, and market utility buttons share a CSS glass material at rest. A single active control mounts the upstream tinted GlassLayer on mouse/pen hover or keyboard focus; switching controls or scrolling releases it. Reduced motion uses CSS only. The market segmented controls retain GlassLens. Ordinary navigation text and content panels are not glass buttons. This replaces the earlier four-button-only policy; no DOM backdrop reconstruction is added to these actions.

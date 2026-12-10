@@ -5,6 +5,7 @@ import { ArrowUpRight, ChartNoAxesColumnIncreasing, RefreshCw } from "lucide-rea
 import { holdingsSnapshot, markets, type Position } from "@/data/holdings";
 import type { ClosingQuote } from "@/lib/taiwan-quotes";
 import GlassSegments from "./glass-segments";
+import GlassEffect from "./glass-effect";
 import styles from "./portfolio.module.css";
 
 const amount = (value: number, digits = 2) => value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
@@ -119,7 +120,7 @@ export default function MarketConsole({ initialQuotes }: { initialQuotes: Record
     <div className={styles.consoleTop}><div><h3 id="holdings-heading"><ChartNoAxesColumnIncreasing aria-hidden/> Market Console</h3><p>Portfolio &amp; market monitor</p></div><span className={styles.consoleMode}>READ ONLY</span></div>
     <div className={styles.consoleToolbar}>
       <GlassSegments label="Market" value={String(marketIndex)} options={markets.map((m,i) => ({value:String(i),label:i===0 ? "Taiwan" : "US"}))} onChange={value => { const i=Number(value);setMarketIndex(i);setTicker(markets[i].positions[0].ticker); }} />
-      <button type="button" className={styles.consoleUtility} aria-expanded={showPositions} onClick={() => setShowPositions(v=>!v)}>{showPositions ? "Hide" : "Show"} position details</button>
+      <button type="button" className={styles.consoleUtility} data-glass-host="" data-portfolio-glass="" aria-expanded={showPositions} onClick={() => setShowPositions(v=>!v)}><GlassEffect />{showPositions ? "Hide" : "Show"} position details</button>
     </div>
     <p className={styles.consoleDate}>Holdings snapshot · <time dateTime={holdingsSnapshot}>{holdingsSnapshot}</time> · {market.currency} · P/L excludes dividends</p>
     <dl className={styles.consoleMetrics}>
@@ -130,7 +131,7 @@ export default function MarketConsole({ initialQuotes }: { initialQuotes: Record
     <div className={styles.consoleWorkspace}>
       <div className={styles.consoleWatchlist} aria-label="Watchlist"><h4>Watchlist</h4>{market.positions.map(p => <button key={p.ticker} type="button" aria-pressed={p.ticker===position.ticker} onClick={()=>setTicker(p.ticker)}><span><strong>{p.ticker}</strong><small>{p.name}</small></span><span data-direction={p.profit>=0?"up":"down"}>{signed(pnl(p))}%</span></button>)}</div>
       <div className={styles.consoleInstrument}>
-        <div className={styles.consoleInstrumentHeader}><div><p>{position.ticker} · {position.name}</p>{domestic && <strong>{close ? amount(close.price)+" TWD" : "—"}</strong>}{domestic && <small>{close ? "Latest known close · "+close.date : "Closing price unavailable"}</small>}</div>{domestic && <button className={styles.consoleUtility} type="button" disabled={loading} onClick={()=>setRefresh(n=>n+1)}><RefreshCw size={14} aria-hidden/>Refresh</button>}</div>
+        <div className={styles.consoleInstrumentHeader}><div><p>{position.ticker} · {position.name}</p>{domestic && <strong>{close ? amount(close.price)+" TWD" : "—"}</strong>}{domestic && <small>{close ? "Latest known close · "+close.date : "Closing price unavailable"}</small>}</div>{domestic && <button className={styles.consoleUtility} data-glass-host="" data-portfolio-glass="" type="button" disabled={loading} onClick={()=>setRefresh(n=>n+1)}><GlassEffect /><RefreshCw size={14} aria-hidden/>Refresh</button>}</div>
         {domestic ? <><GlassSegments label="Chart range" compact value={String(range)} options={[{value:"5",label:"5 sessions"},{value:"20",label:"20 sessions"}]} onChange={value=>setRange(Number(value))} /><PriceChart key={position.ticker+"-"+range} points={history.slice(-range)}/><p className={styles.consoleStatus} role="status">{status}</p><a className={styles.cardLink} href="https://www.twse.com.tw/zh/trading/historical/stock-day.html">TWSE closing-price source <ArrowUpRight size={14} aria-hidden/></a></> : <UsTicker key={position.ticker} ticker={position.ticker}/>}
       </div>
     </div>

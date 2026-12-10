@@ -4,6 +4,7 @@ import type { Project, ProjectGroup } from "@/data/portfolio";
 import ResourceLinks from "./resource-links";
 import ProjectVideo from "./project-video";
 import ProjectHoverCard from "./project-hover-card";
+import GlassEffect from "./glass-effect";
 import styles from "./portfolio.module.css";
 
 function ProjectPreview({ project }: { project: Project }) {
@@ -38,9 +39,9 @@ function ProjectCard({ project, category }: { project: Project; category?: strin
           <p className={styles.projectEvidence}>{project.highlight.evidence}</p>
         </>
       )}
-      <ResourceLinks links={links} label={`${project.title} resources`} primary={project.caseStudyHref ? "Case study" : links[0]?.label} glass={!!project.highlight} />
+      <ResourceLinks links={links} label={`${project.title} resources`} primary={project.caseStudyHref ? "Case study" : links[0]?.label} />
       <details className={styles.projectDetails} name={category ? "featured-project-details" : undefined}>
-        <summary aria-label={`Details for ${project.title}`}>Details <ChevronDown size={16} aria-hidden /></summary>
+        <summary data-glass-host="" data-portfolio-glass="" aria-label={`Details for ${project.title}`}><GlassEffect />Details <ChevronDown size={16} aria-hidden /></summary>
         <div className={styles.disclosureClip}>
           <div className={styles.projectDetailsContent}>
             <p>{project.description}</p>

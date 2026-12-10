@@ -1154,3 +1154,69 @@ button.cardLink { cursor: pointer; }
   -webkit-backdrop-filter: none;
 }
 :global(.dark) .portfolio .header { background: var(--card); }
+
+/* Shared appearance for every small action; real glass is mounted only during interaction. */
+.portfolio {
+  --action-glass-fill: #f2f6fb;
+  --action-glass-top: #ffffff;
+  --action-glass-bottom: #e6edf6;
+  --action-glass-ink: #234d86;
+  --action-glass-rim: #b2c2d7;
+}
+.portfolio :global([data-portfolio-glass]),
+.portfolio .projectCopy .links a:not(.primary):global([data-portfolio-glass]),
+.portfolio .projectCopy .links .primary:global([data-portfolio-glass]) {
+  position: relative; isolation: isolate; overflow: visible;
+  background-color: var(--action-glass-fill);
+  background-image: linear-gradient(160deg, var(--action-glass-top), var(--action-glass-bottom));
+  border: 1px solid var(--action-glass-rim);
+  border-radius: 12px;
+  color: var(--action-glass-ink);
+  box-shadow: none;
+}
+.portfolio .projectCopy .links .primary:global([data-portfolio-glass]) {
+  --action-glass-fill: #e4eefb;
+  --action-glass-top: #f5faff;
+  --action-glass-bottom: #dce8f8;
+  --action-glass-rim: #9db4d1;
+}
+.portfolio .introActions .primary:global([data-portfolio-glass]) {
+  --action-glass-fill: #234d86;
+  --action-glass-top: #315d94;
+  --action-glass-bottom: #1e4276;
+  --action-glass-ink: #fff;
+  --action-glass-rim: #234d86;
+}
+.portfolio :global([data-portfolio-glass][data-glass-ready]),
+.portfolio .links .primary:global([data-portfolio-glass][data-glass-ready]):not(:global([data-glass-tone])),
+.portfolio .projectCopy .links .primary:global([data-portfolio-glass][data-glass-ready]):not(:global([data-glass-tone])) {
+  color: var(--action-glass-ink);
+  translate: none;
+}
+.portfolio :global([data-portfolio-glass][data-glass-ready])::after { content: none; }
+@media (hover: hover) and (pointer: fine) {
+  .portfolio :global([data-portfolio-glass]):hover,
+  .portfolio .projectCopy .links a:not(.primary):global([data-portfolio-glass]):hover,
+  .portfolio .projectCopy .links .primary:global([data-portfolio-glass]):hover {
+    background-color: var(--action-glass-fill);
+    background-image: linear-gradient(160deg, var(--action-glass-top), var(--action-glass-bottom));
+    border-color: #819cbe;
+    color: var(--action-glass-ink);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio :global([data-portfolio-glass]:not([data-glass-ready])) { transition: translate 160ms ease, scale 160ms ease, border-color 160ms ease; }
+  .portfolio :global([data-portfolio-glass]:not([data-glass-ready])):hover { translate: 0 -2px; }
+  .portfolio :global([data-portfolio-glass]:not([data-glass-ready])):active { translate: none; scale: .97; }
+}
+:global(.dark) .portfolio {
+  --action-glass-fill: #354359;
+  --action-glass-top: #45546a;
+  --action-glass-bottom: #303d50;
+  --action-glass-ink: #eef5ff;
+  --action-glass-rim: #7589a4;
+}
+:global(.dark) .portfolio .projectCopy .links .primary:global([data-portfolio-glass]) {
+  --action-glass-fill: #3c5272; --action-glass-top: #4b6384;
+  --action-glass-bottom: #324967; --action-glass-rim: #7b94b3;
+}
