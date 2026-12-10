@@ -14,6 +14,7 @@ import Expertise from "@/components/portfolio/home/expertise";
 import EngineeringLab from "@/components/portfolio/home/engineering-lab";
 import PaperReadingList from "@/components/portfolio/paper-reading-list";
 import Activity from "@/components/portfolio/home/activity";
+import { GlassLayer } from "@/components/liquid-glass/glass-layer";
 import styles from "@/components/portfolio/home/portfolio.module.css";
 
 export const metadata: Metadata = {
@@ -41,8 +42,8 @@ export default function Page() {
             <p>Incoming graduate student in Computer Science and Applications at NCKU. Interested in software and systems engineering internships.</p>
           </div>
           <ul className={`${styles.links} ${styles.introActions}`} aria-label="Portfolio and résumé">
-            <li><a href="#work" className={styles.primary}>View Projects <ArrowRight size={15} aria-hidden /></a></li>
-            {cv && <li><a href={cv.href} download><Download size={15} aria-hidden />Download CV</a></li>}
+            <li><a href="#work" data-glass-host="" className={styles.primary}><GlassLayer material="tinted" pull={false} />View Projects <ArrowRight size={15} aria-hidden /></a></li>
+            {cv && <li><a href={cv.href} download data-glass-host=""><GlassLayer material="clear" tint={0.3} pull={false} /><Download size={15} aria-hidden />Download CV</a></li>}
           </ul>
           <div className={styles.sidebarInformation}>
             <div className={styles.sidebarGroup}>
